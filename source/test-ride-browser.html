@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><title>TEST importu aktywności (syntetyczne)</title><pre id="result">TESTY TRWAJĄ</pre>
+<script type="module">
+import {parseRideXML} from './rides.mjs';
+const a=[];function check(name,fn){try{if(!fn())throw Error('assert');a.push('PASS '+name)}catch(e){a.push('FAIL '+name+': '+e.message)}}
+const sample='<?xml version="1.0"?><gpx xmlns="http://www.topografix.com/GPX/1/1"><trk><name>Test</name><trkseg><trkpt lat="0" lon="0"><time>2026-01-01T10:00:00Z</time></trkpt><trkpt lat="0" lon="0.02"><time>2026-01-01T10:10:00Z</time></trkpt></trkseg></trk></gpx>';
+check('GPX z datą i czasem',()=>{let [r]=parseRideXML(sample,'fake.gpx');return r.km===2.22&&r.minutes===10&&r.started==='2026-01-01T10:00:00.000Z'&&!('coordinates'in r)});
+check('GPX nie liczy skoku między segmentami',()=>{let [r]=parseRideXML(sample.replace('</trkseg>','</trkseg><trkseg><trkpt lat="20" lon="20"><time>2026-01-01T10:15:00Z</time></trkpt></trkseg>'),'fake.gpx');return r.km===2.22&&r.minutes===15});
+check('brak daty nie dolicza zaplanowanej trasy',()=>{try{parseRideXML(sample.replaceAll(/<time>[^<]+<\/time>/g,''),'fake.gpx');return false}catch{return true}});
+const tcx='<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="Biking"><Id>2026-01-02T10:00:00Z</Id><Lap><DistanceMeters>1500</DistanceMeters><TotalTimeSeconds>210</TotalTimeSeconds></Lap><Lap><DistanceMeters>3500</DistanceMeters><TotalTimeSeconds>390</TotalTimeSeconds></Lap></Activity></Activities></TrainingCenterDatabase>';
+check('TCX sumuje okrążenia',()=>{let[r]=parseRideXML(tcx,'fake.tcx');return r.km===5&&r.minutes===10});
+check('TCX wyklucza bieg',()=>{try{parseRideXML(tcx.replace('Biking','Running'),'fake.tcx');return false}catch{return true}});
+check('XML z DOCTYPE odrzucony',()=>{try{parseRideXML('<!DOCTYPE fake>'+sample,'fake.gpx');return false}catch{return true}});
+check('niepoprawny XML odrzucony',()=>{try{parseRideXML('<gpx>','fake.gpx');return false}catch{return true}});
+document.getElementById('result').textContent=a.join('\n')+'\n'+a.filter(x=>x.startsWith('PASS')).length+'/'+a.length+' PASS';
+</script>
