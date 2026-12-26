@@ -51,7 +51,21 @@ function findBike(d,id){const b=d.bikes.find(x=>x.id===id);if(!b)throw new Error
 export function addBike(d,fields){return mutate(d,n=>{const id=uid();n.bikes.push(bikeRecord({...fields,id,factory:[],history:[],customSlots:fields.customSlots??[]}));return id})}
 export function editBike(d,id,fields){return mutate(d,n=>{const b=findBike(n,id);Object.assign(b,bikeRecord({...b,...fields,id:b.id,factory:b.factory,history:b.history,customSlots:b.customSlots,documents:b.documents,services:b.services,rides:b.rides}));return id})}
 export function addFactory(d,bid,fields){return mutate(d,n=>{const b=findBike(n,bid),id=uid();b.factory.push({...fields,id});return id})}
-export function confirmFactory(d,bid,fid,evidence){return mutate(d,n=>{const b=findBike(n,bid),f=b.factory.find(x=>x.id===fid);if(!f)throw new Error("Brak wariantu");if(b.factory.some(x=>x.id!==fid&&x.slot===f.slot&&x.state==="confirmed"))throw new Error("Pozycja ma już potwierdzony wariant; nie nadpisuj historii");f.state="confirmed";f.part={...f.part,source:source(evidence)};return fid})}
+// A catalogue baseline is displayed by default, never recorded as a verified installation.
+export function factoryBaseline(d,bid,sid){
+ const b=findBike(d,bid);if(current(d,bid,sid))return [];
+ const options=b.factory.filter(x=>x.slot===sid);
+ const confirmed=options.filter(x=>x.state==="confirmed");
+ return confirmed.length?confirmed:options;
+}
+export function deleteFactory(d,bid,fid){
+ return mutate(d,n=>{const b=findBike(n,bid);
+ if(!b.factory.some(x=>x.id===fid))throw new Error("Nie znaleziono części fabrycznej");
+ if(b.history.some(h=>h.factoryId===fid))throw new Error("Część jest powiązana z historią montażu; pozostaje w dokumentacji.");
+ b.factory=b.factory.filter(x=>x.id!==fid);return fid;
+ });
+}
+export function confirmFactory(d,bid,fid,evidence,details=null){return mutate(d,n=>{const b=findBike(n,bid),f=b.factory.find(x=>x.id===fid);if(!f)throw new Error("Brak wariantu");if(b.factory.some(x=>x.id!==fid&&x.slot===f.slot&&x.state==="confirmed"))throw new Error("Pozycja ma już potwierdzony wariant; nie nadpisuj historii");f.state="confirmed";f.part={...f.part,...(details?part({...details,source:evidence}):{}),source:source(evidence)};return fid})}
 export function addPurchase(d,fields){return mutate(d,n=>{if(fields.sourceKey&&n.purchases.some(p=>p.sourceKey===fields.sourceKey))throw new Error("Ten zakup został już dodany");const id=uid();n.purchases.push(purchaseRecord({...fields,id}));return id})}
 export function addCustomSlot(d,bid,title){return mutate(d,n=>{const b=findBike(n,bid),id="custom-"+uid();if(!text(title,100))throw new Error("Podaj nazwę własnego elementu");b.customSlots.push({id,title});return id})}
 export function saveService(d,bid,fields,id=""){return mutate(d,n=>{const b=findBike(n,bid);if(id){const i=b.services.findIndex(x=>x.id===id);if(i<0)throw new Error("Nie znaleziono przeglądu");b.services[i]=serviceRecord({...b.services[i],...fields,id});return id}const sid=uid();b.services.push(serviceRecord({...fields,id:sid}));return sid})}
@@ -92,7 +106,7 @@ export const CHECKS = {
  "motor":["dokładna generacja systemu","zgodność z ramą, akumulatorem, instalacją oraz oprogramowaniem; weryfikacja producenta/serwisu"],
  "battery":["generacja, napięcie i typ systemu","wymiary/mocowanie, orientacja, pojemność","dopuszczenie producenta i bezpieczna ładowarka"],
 };
-export function searchPlan(d,bid,sid,question=""){const b=findBike(d,bid);if(!bikeSlots(b,true).some(x=>x[0]===sid))throw new Error("Nieznana pozycja");const title=bikeSlots(b,true).find(x=>x[0]===sid)[1];const h=current(d,bid,sid);const factory=b.factory.filter(x=>x.slot===sid);const fitted=h?.type==="install"?publicPart(h.part):null;const catalog=factory.map(x=>({state:x.state,part:publicPart(x.part)}));const checks=CHECKS[sid]??["dokładny model i numer części","wymiary, standard mocowania, przeznaczenie","zweryfikowana kompatybilność w dokumentacji producentów"];const bike=[b.brand,b.model,b.year,b.frameSize].filter(Boolean).join(" ");const base=[bike,title,fitted?.maker,fitted?.model,fitted?.code].filter(Boolean).join(" ");return {title,checks,bike,fitted,catalog,question:text(question,1000),oem:base+" oryginalna część OEM numer katalogowy",alternative:base+" kompatybilne zamienniki zamiennik specyfikacja"}}
+export function searchPlan(d,bid,sid,question=""){const b=findBike(d,bid);if(!bikeSlots(b,true).some(x=>x[0]===sid))throw new Error("Nieznana pozycja");const title=bikeSlots(b,true).find(x=>x[0]===sid)[1];const h=current(d,bid,sid);const factory=b.factory.filter(x=>x.slot===sid);const fitted=h?.type==="install"?publicPart(h.part):null;const catalog=factory.map(x=>({state:x.state,part:publicPart(x.part)}));const checks=CHECKS[sid]??["dokładny model i numer części","wymiary, standard mocowania, przeznaczenie","zweryfikowana kompatybilność w dokumentacji producentów"];const bike=[b.brand,b.model,b.year,b.frameSize].filter(Boolean).join(" ");const defaults=factoryBaseline(d,bid,sid);const assumed=defaults.length===1?defaults[0].part:null;const base=[bike,title,(fitted||assumed)?.maker,(fitted||assumed)?.model,(fitted||assumed)?.code].filter(Boolean).join(" ");return {title,checks,bike,fitted,catalog,question:text(question,1000),oem:base+" oryginalna część OEM numer katalogowy",alternative:base+" kompatybilne zamienniki zamiennik specyfikacja"}}
 
 export function addSpareFromHistory(d,bid,eventId){return mutate(d,n=>{const b=findBike(n,bid),h=b.history.find(x=>x.id===eventId);if(h?.type!=="install"||current(n,bid,h.slot)?.id===h.id)throw new Error("Ten element jest nadal zamontowany lub brak zapisu");const sourceKey="spare-from:"+h.id;if(n.purchases.some(p=>p.sourceKey===sourceKey))throw new Error("Część została już przeniesiona do zapasu");const id=uid();n.purchases.push(purchaseRecord({id,slot:h.slot,part:h.part,state:"received",qty:1,disposition:"spare",reviewNote:"Odzyskana po wymianie/demontażu; stan potwierdza użytkownik.",sourceKey}));return id})}
 

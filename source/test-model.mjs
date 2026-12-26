@@ -24,3 +24,24 @@ test('documents retain private reference without changing fitted state',()=>{let
 test('shipped, complaint and tools are not installable',()=>{let {data,id}=a();for(const state of ["shipped","claim"]){const x=p(data,state,state);assert.throws(()=>m.install(x.data,id,"chain",{purchaseId:x.id}))}const x=p(data,"TOOL");const y=m.reviewPurchase(x.data,x.id,{state:"received",disposition:"tool"});assert.throws(()=>m.install(y.data,id,"chain",{purchaseId:x.id}))});
 test('search plans distinguish current and catalogue, omit serial/orders/private provenance',()=>{let {data,id}=a();let x=m.addFactory(data,id,{slot:"front-wheel",state:"candidate",part:part("OEM")});const plan=m.searchPlan(x.data,id,"front-wheel","chcę zmienić koło");assert.equal(plan.fitted,null);assert.equal(plan.catalog[0].state,"candidate");assert(plan.checks.some(c=>c.includes("osi")));assert(!JSON.stringify(plan).includes("PRIVATE-123"));assert(!JSON.stringify(plan).includes("prywatna uwaga"));assert(plan.oem.includes("OEM"));assert(plan.alternative.includes("zamiennik"));});
 test('a replaced part can enter spare exactly once, mounted part cannot',()=>{let {data,id}=a();let x=m.install(data,id,"saddle",{part:part("OLD","owner")});assert.throws(()=>m.addSpareFromHistory(x.data,id,x.id));let y=m.install(x.data,id,"saddle",{part:part("NEW","owner")});const r=m.addSpareFromHistory(y.data,id,x.id);assert.equal(r.data.purchases[0].disposition,"spare");assert.equal(m.current(r.data,id,"saddle").part.code,"NEW");assert.throws(()=>m.addSpareFromHistory(r.data,id,x.id));});
+test('factory baseline is automatic without inventing install; actual replacement and removal take priority',()=>{
+ let {data,id}=a();let x=f(data,id,"OEM");data=x.data;
+ assert.equal(m.factoryBaseline(data,id,"bottom-bracket")[0].id,x.id);
+ assert.equal(m.current(data,id,"bottom-bracket"),null);
+ assert.equal(m.searchPlan(data,id,"bottom-bracket").fitted,null);
+ let y=f(data,id,"ALT");data=y.data;assert.equal(m.factoryBaseline(data,id,"bottom-bracket").length,2);
+ data=m.deleteFactory(data,id,y.id).data;assert.equal(m.factoryBaseline(data,id,"bottom-bracket").length,1);
+ let z=m.install(data,id,"bottom-bracket",{part:part("NEW","owner")});data=z.data;
+ assert.deepEqual(m.factoryBaseline(data,id,"bottom-bracket"),[]);
+ assert.equal(m.current(data,id,"bottom-bracket").part.code,"NEW");
+ data=m.remove(data,id,"bottom-bracket").data;assert.deepEqual(m.factoryBaseline(data,id,"bottom-bracket"),[]);
+ data=m.deleteFactory(data,id,x.id).data;assert.equal(data.bikes[0].history.length,2);
+ assert.deepEqual(m.validate(JSON.parse(JSON.stringify(data))),data);
+});
+test('factory deletion is one entry only; protects recorded history',()=>{
+ let {data,id}=a();let x=f(data,id,"OEM");data=m.confirmFactory(x.data,id,x.id,{kind:"owner",ref:"checked"}).data;
+ let y=f(data,id,"ALT");data=y.data;assert.deepEqual(m.factoryBaseline(data,id,"bottom-bracket").map(x=>x.id),[x.id]);
+ data=m.install(data,id,"bottom-bracket",{factoryId:x.id}).data;
+ assert.throws(()=>m.deleteFactory(data,id,x.id),/histori/);
+ data=m.deleteFactory(data,id,y.id).data;assert.equal(data.bikes[0].factory.length,1);assert.equal(data.bikes[0].history.length,1);
+});
