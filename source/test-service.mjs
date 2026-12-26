@@ -1,0 +1,5 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {empty,addBike,addPurchase,isWorkshop,saveService,validate,editBike} from './model.mjs';
+test('workshop is separated from bike parts',()=>{let d=empty();d=addPurchase(d,{slot:'other',qty:1,state:'received',disposition:'tool',part:{model:'TEST'}}).data;d=addPurchase(d,{slot:'chain',qty:1,state:'received',disposition:'spare',part:{model:'TEST'}}).data;assert.equal(d.purchases.filter(isWorkshop).length,1);assert.equal(d.purchases.filter(p=>!isWorkshop(p)).length,1)});
+test('service dates and provider, update and isolate bike records',()=>{let {data:d,id:b}=addBike(empty(),{name:'TEST 1'});let a=addBike(d,{name:'TEST 2'});d=a.data;let r=saveService(d,b,{slot:'shock',title:'Test',provider:'TEST service',sent:'2026-12-01'});d=r.data;assert.throws(()=>saveService(d,b,{returned:'2026-11-30'},r.id));d=saveService(d,b,{returned:'2026-12-02',next:'2027-06-02'},r.id).data;assert.equal(d.bikes[0].services[0].provider,'TEST service');assert.equal(d.bikes[1].services.length,0);d=editBike(d,b,{name:'TEST edit'}).data;assert.equal(validate(d).bikes[0].services[0].returned,'2026-12-02')});
