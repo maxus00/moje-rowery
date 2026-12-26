@@ -97,3 +97,12 @@ export function searchPlan(d,bid,sid,question=""){const b=findBike(d,bid);if(!bi
 export function addSpareFromHistory(d,bid,eventId){return mutate(d,n=>{const b=findBike(n,bid),h=b.history.find(x=>x.id===eventId);if(h?.type!=="install"||current(n,bid,h.slot)?.id===h.id)throw new Error("Ten element jest nadal zamontowany lub brak zapisu");const sourceKey="spare-from:"+h.id;if(n.purchases.some(p=>p.sourceKey===sourceKey))throw new Error("Część została już przeniesiona do zapasu");const id=uid();n.purchases.push(purchaseRecord({id,slot:h.slot,part:h.part,state:"received",qty:1,disposition:"spare",reviewNote:"Odzyskana po wymianie/demontażu; stan potwierdza użytkownik.",sourceKey}));return id})}
 
 export function saveGroup(d,fields,id=""){return mutate(d,n=>{if(id){const old=n.groups.find(x=>x.id===id);if(!old)throw new Error("Nie znaleziono grupy");Object.assign(old,groupRecord({...old,...fields,id}));return id}const gid=uid();n.groups.push(groupRecord({...fields,id:gid}));return gid})}
+
+export function catalogLookup(b){
+ const brand=(b.brand||"").trim().toLowerCase(),model=(b.model||"").trim().toLowerCase().replace(/[,–—]/g," ").replace(/\s+/g," "),year=(b.year||"").trim();
+ const domains={trek:"trekbikes.com",specialized:"specialized.com",giant:"giant-bicycles.com",scott:"scott-sports.com",cannondale:"cannondale.com",cube:"cube.eu",canyon:"canyon.com",merida:"merida-bikes.com",orbea:"orbea.com"};
+ const domain=domains[brand]||"";
+ const query=[domain?"site:"+domain:"",b.brand,b.model,b.year,b.frameSize,"specyfikacja katalog archiwum"].filter(Boolean).join(" ");
+ const modelExact=brand==="trek"&&/^rail 9[.,]8 xt gen 3$/.test(model)&&(!year||/^2022(\b|$)/.test(year));
+ return {query,exact:modelExact?{url:"https://www.trekbikes.com/pl/pl_PL/rowery/rowery-g%C3%B3rskie/rowery-elektryczne-mtb/rail/rail-9-8-xt-gen-3/p/35579/?clear=true",label:"Trek Rail 9.8 XT Gen 3 – archiwum katalogowe (2022)"}:null,contact:brand==="trek"?"https://www.trekbikes.com/emea/en_EM_DS/contactUs/":null};
+}
