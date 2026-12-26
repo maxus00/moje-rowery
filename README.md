@@ -5,3 +5,4 @@ PDF.js jest dystrybuowany wraz z licencją Apache 2.0.
 Warsztat i eksploatacja to osobna kartoteka narzędzi i materiałów; przeglądy przechowują daty oddania, odbioru i następnego terminu, wykonawcę i koszt. Automatyczna synchronizacja aktywności jest planowanym rozszerzeniem, nie funkcją v2.
 Instrukcja użytkownika: [instrukcja.pdf](instrukcja.pdf), dostępna też z przycisku Instrukcja w aplikacji.
 Aktywności: ręczny zapis jazdy z urządzenia i import plików GPX/TCX z lokalnym obliczeniem dystansu/czasu. Nie zapisuje współrzędnych GPS ani danych zdrowotnych. Ostrzegamy o potencjalnym duplikacie. FIT, automatyczna synchronizacja i HealthKit nie są jeszcze dostępne. Kopie JSON z v1 są zgodne.
+V2.1: dane katalogowe oddzielono od kontaktu do producenta; oznaczenia geometrii zależne od pozycji Mino Link są rozpisane osobno, a karty pokazują objaśnienia parametrów i uwagi źródłowe. Kopia v1/v2 pozostaje zgodna.

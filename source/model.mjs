@@ -106,3 +106,45 @@ export function catalogLookup(b){
  const modelExact=brand==="trek"&&/^rail 9[.,]8 xt gen 3$/.test(model)&&(!year||/^2022(\b|$)/.test(year));
  return {query,exact:modelExact?{url:"https://www.trekbikes.com/pl/pl_PL/rowery/rowery-g%C3%B3rskie/rowery-elektryczne-mtb/rail/rail-9-8-xt-gen-3/p/35579/?clear=true",label:"Trek Rail 9.8 XT Gen 3 – archiwum katalogowe (2022)"}:null,contact:brand==="trek"?"https://www.trekbikes.com/emea/en_EM_DS/contactUs/":null};
 }
+
+export function geometryLabels(list){
+ return (list??[]).flatMap(f=>{
+   const m=/^Geometria katalogowa ([^,]+), High \/ Low:\s*(.+)$/i.exec(f.title);
+   const v=f.value.split(/\s*\/\s*/);
+   if(!m||v.length!==2||v.some(x=>!/^\d+(?:[.,]\d+)?$/.test(x)))return [f];
+   const param=m[2].charAt(0).toUpperCase()+m[2].slice(1);
+   return ["High","Low"].map((pos,i)=>({title:param+" (rama "+m[1]+", Mino Link "+pos+", katalog)",value:v[i],unit:f.unit}));
+ });
+}
+
+export const PARAMETER_HELP={
+ frame:"Skok tylnego zawieszenia nie jest skokiem przedniego widelca. Rozmiar ramy, pozycja regulacji geometrii i średnica rury podsiodłowej to odrębne parametry.",
+ fork:"Skok oznacza drogę pracy widelca, offset przesunięcie osi koła. Wymiary osi Boost podają średnicę osi i szerokość piasty; nie są zakresem.",
+ shock:"Wymiar np. 230 × 57,5 mm to długość amortyzatora między osiami mocowań i skok tłoczyska, nie zakres. Skok tylnego koła jest inną wartością.",
+ headset:"Rozmiary górnego i dolnego łożyska mogą się różnić. Wartość nominalna rury sterowej nie jest pełnym oznaczeniem łożyska.",
+ stem:"Średnica zacisku kierownicy, długość mostka i kąt nachylenia to trzy różne parametry.",
+ handlebar:"Średnica mocowania, szerokość i wznios kierownicy to odrębne wymiary.",
+ "front-wheel":"Średnica koła, szerokość piasty, średnica osi i standard tarczy to odrębne parametry; szerokość wewnętrzna obręczy wymaga osobnego sprawdzenia.",
+ "rear-wheel":"Średnica koła, szerokość piasty, średnica osi, mocowanie tarczy i standard bębenka są odrębne.",
+ "front-hub":"Rozróżnij szerokość piasty, średnicę osi oraz typ mocowania tarczy.",
+ "rear-hub":"Rozróżnij szerokość piasty, średnicę osi, typ bębenka i mocowanie tarczy.",
+ "front-tire":"Oznaczenie 29 × 2,50″ podaje nominalną średnicę i szerokość opony; TPI oznacza gęstość oplotu. Model i strona montażu wymagają potwierdzenia.",
+ "rear-tire":"Oznaczenie 29 × 2,50″ podaje nominalną średnicę i szerokość opony; TPI oznacza gęstość oplotu. Model i strona montażu wymagają potwierdzenia.",
+ "front-valve":"Długość wentyla zależy od profilu obręczy; wartość katalogowa może różnić się od zamontowanej.",
+ "rear-valve":"Długość wentyla zależy od profilu obręczy; wartość katalogowa może różnić się od zamontowanej.",
+ "front-axle":"Średnica osi i szerokość piasty to nie długość gwintowanej osi; sprawdź całkowitą długość, gwint i standard producenta.",
+ "rear-axle":"Średnica osi i szerokość piasty to nie długość gwintowanej osi; sprawdź całkowitą długość, gwint i standard producenta.",
+ "front-rotor":"Wartość w milimetrach zwykle oznacza średnicę tarczy; grubość, mocowanie i typ okładziny trzeba potwierdzić osobno.",
+ "rear-rotor":"Wartość w milimetrach zwykle oznacza średnicę tarczy; grubość, mocowanie i typ okładziny trzeba potwierdzić osobno.",
+ crank:"Długość ramienia korby nie jest średnicą osi ani liczbą zębów zębatki. W e-bike liczy się także interfejs silnika.",
+ chainring:"T oznacza liczbę zębów; nie opisuje interfejsu mocowania ani linii łańcucha.",
+ cassette:"Przykład 10–51T opisuje najmniejszą i największą zębatkę, a nie zakres niepewności. Liczba rzędów i bębenek to osobne wymagania.",
+ freehub:"Micro Spline, XD, XDR i HG oznaczają odmienne standardy mocowania kasety. Model piasty i numer zestawu serwisowego wymagają osobnego sprawdzenia.",
+ chain:"Liczba rzędów opisuje zgodność z napędem; liczba ogniw w opakowaniu nie jest automatycznie długością zamontowanego łańcucha.",
+ pulleys:"Kółko górne i dolne mogą mieć odrębny profil, kierunek pracy i oznaczenia.",
+ saddle:"Wartość w milimetrach może oznaczać szerokość lub długość; sprawdź opis. Szerokość siodła nie określa mocowania prętów.",
+ seatpost:"Średnica, całkowita długość oraz skok sztycy mają odrębne znaczenie. W katalogach rozmiary ram mogą mieć różne sztyce.",
+ motor:"Nm to maksymalny deklarowany moment napędowy, a nie moc w watach.",
+ battery:"Wh oznacza pojemność energetyczną; nie jest aktualną kondycją akumulatora. Typ i generację systemu trzeba rozróżnić.",
+ charger:"A to prąd ładowania, V napięcie. Typ systemu musi być zgodny z akumulatorem."
+};
