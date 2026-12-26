@@ -45,7 +45,42 @@ export const empty=()=>({schema:SCHEMA,bikes:[],purchases:[],groups:[]});
 function groupRecord(g){const name=text(g.name,80);if(!name)throw new Error("Podaj nazwę grupy");const logo=text(g.logo,350000);if(logo&&!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(logo))throw new Error("Logo musi być małym obrazem PNG/JPEG/WebP");return {id:key(g.id),name,description:text(g.description,600),logo}}
 function bikeRecord(b){const name=text(b.name);if(!name)throw new Error("Podaj nazwę roweru");return {id:key(b.id),name,brand:text(b.brand),model:text(b.model),year:text(b.year,20),drive:DRIVES.some(x=>x[0]===(b.drive??"unknown"))?(b.drive??"unknown"):(()=>{throw new Error("Nieprawidłowy napęd")})(),kind:BIKE_TYPES.some(x=>x[0]===(b.kind??"unknown"))?(b.kind??"unknown"):(()=>{throw new Error("Nieprawidłowy typ")})(),frameSize:text(b.frameSize,60),color:text(b.color,100),catalogSku:text(b.catalogSku,100),serial:text(b.serial,160),notes:text(b.notes,1600),customFields:fields(b.customFields),documents:records(b.documents),services:unique(arr(b.services??[],500).map(serviceRecord)),rides:unique(arr(b.rides??[],5000).map(rideRecord)),customSlots:unique(arr(b.customSlots??[],100).map(x=>{const id=slot(x.id),title=text(x.title,100);if(!id.startsWith("custom-")||!title)throw new Error("Nieprawidłowy własny element");return {id,title}})),factory:unique(arr(b.factory??[]).map(x=>{const state=x.state;if(!["candidate","confirmed"].includes(state))throw new Error("Nieznany status fabryczny");const p=part(x.part);if(state==="confirmed"&&(!p.source.ref||!["manufacturer","invoice","label","owner","service"].includes(p.source.kind)))throw new Error("Potwierdzenie wymaga źródła dla konkretnego roweru");return {id:key(x.id),slot:slot(x.slot),state,part:p}})),history:unique(arr(b.history??[]).map(x=>{const type=x.type;if(!["install","remove"].includes(type))throw new Error("Nieznana czynność");const tp=text(x.recordedAt,40);if(!tp||Number.isNaN(Date.parse(tp)))throw new Error("Brak czasu zapisu");const base={id:key(x.id),slot:slot(x.slot),type,on:date(x.on),recordedAt:tp};return type==="install"?{...base,part:part(x.part),purchaseId:x.purchaseId?key(x.purchaseId):"",factoryId:x.factoryId?key(x.factoryId):"",note:text(x.note,1200)}:{...base,note:text(x.note,1200)}}))}}
 function purchaseRecord(p){const state=p.state;if(!PURCHASE.has(state))throw new Error("Nieprawidłowy stan zakupu");const qty=Number(p.qty);if(!Number.isSafeInteger(qty)||qty<1||qty>1000)throw new Error("Ilość musi wynosić 1–1000");return {id:key(p.id),slot:slot(p.slot),part:part(p.part),qty,state,disposition:DISPOSITIONS.has(p.disposition??"unreviewed")?(p.disposition??"unreviewed"):(()=>{throw new Error("Nieprawidłowa decyzja")})(),reviewNote:text(p.reviewNote,1200),orderedOn:date(p.orderedOn),merchant:text(p.merchant),orderRef:text(p.orderRef,300),sourceKey:text(p.sourceKey,500)}}
-export function validate(data){if(!data||typeof data!=="object"||data.schema!==SCHEMA)throw new Error("Nieobsługiwany format");const d={schema:SCHEMA,bikes:unique(arr(data.bikes,100).map(bikeRecord)),purchases:unique(arr(data.purchases,3000).map(purchaseRecord)),groups:unique(arr(data.groups??[],20).map(groupRecord))};const keys=d.purchases.filter(p=>p.sourceKey).map(p=>p.sourceKey);if(new Set(keys).size!==keys.length)throw new Error("Powtórzone źródło zakupu");const used=new Map();for(const b of d.bikes){const available=new Set([...SLOT_SET,...b.customSlots.map(x=>x.id)]);for(const h of [...b.factory,...b.history,...b.services])if(!available.has(h.slot))throw new Error("Własna pozycja nie należy do roweru");for(const s of available){if(b.factory.filter(f=>f.slot===s&&f.state==="confirmed").length>1)throw new Error("Dwie potwierdzone części fabryczne w jednej pozycji");}for(const h of b.history){if(h.type!=="install")continue;if(h.purchaseId){const p=d.purchases.find(p=>p.id===h.purchaseId);if(!p)throw new Error("Brak powiązanego zakupu");used.set(p.id,(used.get(p.id)||0)+1)}if(h.factoryId&&!b.factory.some(f=>f.id===h.factoryId&&f.slot===h.slot&&f.state==="confirmed"))throw new Error("Brak potwierdzonej części fabrycznej")}}for(const p of d.purchases){if((used.get(p.id)||0)>p.qty)throw new Error("Za dużo przypisań zakupu")}return d}
+// Validate the schema once, then check foreign keys and counts with indexes.
+export function validate(data){
+ if(!data||typeof data!=="object"||data.schema!==SCHEMA)throw new Error("Nieobsługiwany format");
+ const d={schema:SCHEMA,bikes:unique(arr(data.bikes,100).map(bikeRecord)),purchases:unique(arr(data.purchases,3000).map(purchaseRecord)),groups:unique(arr(data.groups??[],20).map(groupRecord))};
+ const purchases=new Map(d.purchases.map(p=>[p.id,p]));
+ const keys=d.purchases.filter(p=>p.sourceKey).map(p=>p.sourceKey);
+ if(new Set(keys).size!==keys.length)throw new Error("Powtórzone źródło zakupu");
+ const used=new Map();
+ for(const b of d.bikes){
+  const available=new Set([...SLOT_SET,...b.customSlots.map(x=>x.id)]),factory=new Map(),confirmedSlots=new Set();
+  for(const f of b.factory){
+   if(!available.has(f.slot))throw new Error("Własna pozycja nie należy do roweru");
+   factory.set(f.id,f);
+   if(f.state==="confirmed"){
+    if(confirmedSlots.has(f.slot))throw new Error("Dwie potwierdzone części fabryczne w jednej pozycji");
+    confirmedSlots.add(f.slot);
+   }
+  }
+  for(const service of b.services)if(!available.has(service.slot))throw new Error("Własna pozycja nie należy do roweru");
+  for(const h of b.history){
+   if(!available.has(h.slot))throw new Error("Własna pozycja nie należy do roweru");
+   if(h.type!=="install")continue;
+   if(h.purchaseId&&h.factoryId)throw new Error("Wybierz jedno źródło montażu");
+   if(h.purchaseId){
+    if(!purchases.has(h.purchaseId))throw new Error("Brak powiązanego zakupu");
+    used.set(h.purchaseId,(used.get(h.purchaseId)||0)+1);
+   }
+   if(h.factoryId){
+    const f=factory.get(h.factoryId);
+    if(!f||f.slot!==h.slot||f.state!=="confirmed")throw new Error("Brak potwierdzonej części fabrycznej");
+   }
+  }
+ }
+ for(const p of d.purchases)if((used.get(p.id)||0)>p.qty)throw new Error("Za dużo przypisań zakupu");
+ return d;
+}
 function mutate(d,fn){const n=validate(d);const out=fn(n);return {data:validate(n),id:out}}
 function findBike(d,id){const b=d.bikes.find(x=>x.id===id);if(!b)throw new Error("Nie znaleziono roweru");return b}
 export function addBike(d,fields){return mutate(d,n=>{const id=uid();n.bikes.push(bikeRecord({...fields,id,factory:[],history:[],customSlots:fields.customSlots??[]}));return id})}
@@ -53,8 +88,10 @@ export function editBike(d,id,fields){return mutate(d,n=>{const b=findBike(n,id)
 export function addFactory(d,bid,fields){return mutate(d,n=>{const b=findBike(n,bid),id=uid();b.factory.push({...fields,id});return id})}
 // A catalogue baseline is displayed by default, never recorded as a verified installation.
 export function factoryBaseline(d,bid,sid){
- const b=findBike(d,bid);if(current(d,bid,sid))return [];
- const options=b.factory.filter(x=>x.slot===sid);
+ const b=findBike(d,bid);return factoryBaselineFrom(current(d,bid,sid),b.factory.filter(x=>x.slot===sid));
+}
+export function factoryBaselineFrom(event,options){
+ if(event)return [];
  const confirmed=options.filter(x=>x.state==="confirmed");
  return confirmed.length?confirmed:options;
 }
@@ -65,6 +102,33 @@ export function deleteFactory(d,bid,fid){
  b.factory=b.factory.filter(x=>x.id!==fid);return fid;
  });
 }
+// Apply the selected catalogue proposals and provenance as one transaction.
+// Normalization comes before deduplication (same rule as validate()).
+export function importFactory(d,bid,rows,sourceName){
+ if(!Array.isArray(rows)||!rows.length||rows.length>1000)throw new Error("Wybierz od 1 do 1000 pozycji.");
+ const name=text(sourceName,600);if(!name)throw new Error("Brak źródła importu");
+ const k=(slot,p)=>JSON.stringify([slot,p.maker,p.model,p.code,p.spec,p.parameters]);
+ let added=0;
+ const r=mutate(d,n=>{
+  const b=findBike(n,bid),allowed=new Set(bikeSlots(b,true).map(x=>x[0]));
+  const known=new Set(b.factory.map(f=>k(f.slot,f.part)));
+  for(const row of rows){
+   if(!row||!allowed.has(row.slot))throw new Error("Każdej zaznaczonej pozycji przypisz kategorię.");
+   const p=part({...row.part,source:{kind:"catalogue",ref:name,note:text(row.note,1200)}});
+   const signature=k(row.slot,p);if(known.has(signature))continue;
+   known.add(signature);b.factory.push({id:uid(),slot:row.slot,state:"candidate",part:p});added++;
+  }
+  // An all-duplicate import does not add another meaningless reference.
+  if(added)b.documents.push({id:uid(),title:name.slice(0,200),kind:"Import specyfikacji – propozycje",ref:name.length>200?name:"",note:added+" nowych pozycji; oryginalny plik pozostaje u użytkownika."});
+  return bid;
+ });
+ return {...r,added};
+}
+export function addBikeWithDocument(d,bike,document){
+ const r=addBike(d,bike);
+ const result=addDocument(r.data,r.id,document);
+ return {data:result.data,id:r.id};
+}
 export function confirmFactory(d,bid,fid,evidence,details=null){return mutate(d,n=>{const b=findBike(n,bid),f=b.factory.find(x=>x.id===fid);if(!f)throw new Error("Brak wariantu");if(b.factory.some(x=>x.id!==fid&&x.slot===f.slot&&x.state==="confirmed"))throw new Error("Pozycja ma już potwierdzony wariant; nie nadpisuj historii");f.state="confirmed";f.part={...f.part,...(details?part({...details,source:evidence}):{}),source:source(evidence)};return fid})}
 export function addPurchase(d,fields){return mutate(d,n=>{if(fields.sourceKey&&n.purchases.some(p=>p.sourceKey===fields.sourceKey))throw new Error("Ten zakup został już dodany");const id=uid();n.purchases.push(purchaseRecord({...fields,id}));return id})}
 export function addCustomSlot(d,bid,title){return mutate(d,n=>{const b=findBike(n,bid),id="custom-"+uid();if(!text(title,100))throw new Error("Podaj nazwę własnego elementu");b.customSlots.push({id,title});return id})}
@@ -72,8 +136,26 @@ export function saveService(d,bid,fields,id=""){return mutate(d,n=>{const b=find
 export function addDocument(d,bid,fields){return mutate(d,n=>{const b=findBike(n,bid),id=uid();b.documents.push({...fields,id});return id})}
 export function reviewPurchase(d,id,{state,disposition="unreviewed",reviewNote=""}){return mutate(d,n=>{const p=n.purchases.find(x=>x.id===id);if(!p)throw new Error("Nie znaleziono zakupu");if(["returned","cancelled"].includes(state)&&usedQty(n,id)>0)throw new Error("Zakup ma historię montażu; nie zmieniaj go na zwrócony bez korekty");p.state=state;p.disposition=disposition;p.reviewNote=reviewNote;return id})}
 export function changePurchaseState(d,id,state){const p=d.purchases.find(x=>x.id===id);return reviewPurchase(d,id,{state,disposition:p?.disposition??"unreviewed",reviewNote:p?.reviewNote??""})}
-export const usedQty=(d,pid)=>d.bikes.reduce((s,b)=>s+b.history.filter(h=>h.type==="install"&&h.purchaseId===pid).length,0);
-export function current(d,bid,sid){const b=findBike(d,bid);return [...b.history].reverse().find(h=>h.slot===sid)??null}
+export function usedQuantities(d){
+ const counts=new Map();
+ for(const b of d.bikes)for(const h of b.history){
+  if(h.type==="install"&&h.purchaseId)counts.set(h.purchaseId,(counts.get(h.purchaseId)||0)+1);
+ }
+ return counts;
+}
+export function usedQty(d,pid){
+ let count=0;for(const b of d.bikes)for(const h of b.history)if(h.type==="install"&&h.purchaseId===pid)count++;
+ return count;
+}
+export function currentBySlot(b){
+ const result=new Map();for(const h of b.history)result.set(h.slot,h);
+ return result;
+}
+export function current(d,bid,sid){
+ const history=findBike(d,bid).history;
+ for(let i=history.length-1;i>=0;i--)if(history[i].slot===sid)return history[i];
+ return null;
+}
 export function install(d,bid,sid,{part:p,purchaseId="",factoryId="",on="",note=""}){return mutate(d,n=>{const b=findBike(n,bid);if(purchaseId&&factoryId)throw new Error("Wybierz jedno źródło");if(purchaseId){const q=n.purchases.find(x=>x.id===purchaseId);if(!q||q.state!=="received"||usedQty(n,purchaseId)>=q.qty)throw new Error("Zakup nie jest odebrany lub brak niewykorzystanej sztuki");if(["tool","consumable","not-used","other"].includes(q.disposition))throw new Error("Zakup oznaczony jako niezdatny do przypisania jako zamontowana część");p=q.part}if(factoryId){const f=b.factory.find(x=>x.id===factoryId&&x.slot===sid&&x.state==="confirmed");if(!f)throw new Error("Potwierdź wariant fabryczny");p=f.part}const id=uid();b.history.push({id,type:"install",slot:sid,on,recordedAt:now(),part:part(p),purchaseId,factoryId,note});return id})}
 export function remove(d,bid,sid,{on="",note=""}={}){return mutate(d,n=>{if(current(n,bid,sid)?.type!=="install")throw new Error("Nie ma potwierdzonej części do zdjęcia");const id=uid();findBike(n,bid).history.push({id,type:"remove",slot:sid,on,note,recordedAt:now()});return id})}
 export function rewindLast(d,bid,sid,eventId){return mutate(d,n=>{const b=findBike(n,bid);const x=current(n,bid,sid);if(!x||x.id!==eventId)throw new Error("Można cofnąć tylko ostatni zapis tej pozycji");const prev=[...b.history].reverse().find(h=>h.slot===sid&&h.id!==eventId);if(prev?.type==="install"&&n.purchases.some(p=>p.sourceKey==="spare-from:"+prev.id))throw new Error("Poprzednia część jest już w zapasie; nie można jej przywrócić przez cofnięcie.");b.history=b.history.filter(h=>h.id!==eventId);return eventId})}
@@ -113,7 +195,7 @@ export function addSpareFromHistory(d,bid,eventId){return mutate(d,n=>{const b=f
 export function saveGroup(d,fields,id=""){return mutate(d,n=>{if(id){const old=n.groups.find(x=>x.id===id);if(!old)throw new Error("Nie znaleziono grupy");Object.assign(old,groupRecord({...old,...fields,id}));return id}const gid=uid();n.groups.push(groupRecord({...fields,id:gid}));return gid})}
 
 export function catalogLookup(b){
- const brand=(b.brand||"").trim().toLowerCase(),model=(b.model||"").trim().toLowerCase().replace(/[,–—]/g," ").replace(/\s+/g," "),year=(b.year||"").trim();
+ const brand=(b.brand||"").trim().toLowerCase(),model=(b.model||"").trim().toLowerCase().replace(/(\d),(\d)/g,"$1.$2").replace(/[,–—]/g," ").replace(/\s+/g," "),year=(b.year||"").trim();
  const domains={trek:"trekbikes.com",specialized:"specialized.com",giant:"giant-bicycles.com",scott:"scott-sports.com",cannondale:"cannondale.com",cube:"cube.eu",canyon:"canyon.com",merida:"merida-bikes.com",orbea:"orbea.com"};
  const domain=domains[brand]||"";
  const query=[domain?"site:"+domain:"",b.brand,b.model,b.year,b.frameSize,"specyfikacja katalog archiwum"].filter(Boolean).join(" ");

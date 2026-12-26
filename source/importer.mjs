@@ -11,10 +11,10 @@ const MAP=[
 ];
 const ambiguous=/^(opona|opony|tire|tyre|tires|tyres|hamulec|hamulce|brake|brakes|tarcza hamulcowa|brake rotor|klocki|wheels|koła)$/i;
 const classify=x=>MAP.find(([,p])=>p.test(x.trim()))?.[0]??"";
-export function parseDocument(text){if(typeof text!=="string"||text.length>150000)throw new Error("Tekst maksymalnie 150 000 znaków.");const lines=text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);if(lines.length>1000)throw new Error("Dokument ma ponad 1000 niepustych wierszy. Podziel na fragmenty.");const out=[];for(let i=0;i<lines.length;i++){const raw=lines[i];let key="",value="",sid="",sourceLine=i+1;if(raw.length>1500){out.push({slot:"",maker:"",model:"",code:"",spec:raw.slice(0,1200),raw:raw.slice(0,1500),line:sourceLine,reason:"Długi wiersz; sprawdź oryginał"});continue}
+export function parseDocument(text){if(typeof text!=="string"||text.length>150000)throw new Error("Tekst maksymalnie 150 000 znaków.");const lines=text.split(/\r?\n/).map((text,index)=>({text:text.trim(),number:index+1})).filter(row=>row.text);if(lines.length>1000)throw new Error("Dokument ma ponad 1000 niepustych wierszy. Podziel na fragmenty.");const out=[];for(let i=0;i<lines.length;i++){const {text:raw,number:sourceLine}=lines[i];let key="",value="",sid="";if(raw.length>1500){out.push({slot:"",maker:"",model:"",code:"",spec:raw.slice(0,1200),raw:raw.slice(0,1500),line:sourceLine,reason:"Długi wiersz; sprawdź oryginał"});continue}
  const m=raw.match(/^(.{1,55}?)(?:\s*[:：]\s*|\t+|\s+[–—]\s+|\s{2,})(.{1,1200})$/);
  if(m){key=m[1].trim();value=m[2].trim();sid=classify(key)}
- else if(classify(raw)||ambiguous.test(raw)){const nxt=lines[i+1];if(nxt&&!classify(nxt)&&!ambiguous.test(nxt)&&!nxt.match(/^.{1,40}[:：]/)){key=raw;value=nxt.slice(0,1200);sid=classify(key);i++}}
+ else if(classify(raw)||ambiguous.test(raw)){const nxt=lines[i+1]?.text;if(nxt&&!classify(nxt)&&!ambiguous.test(nxt)&&!nxt.match(/^.{1,40}[:：]/)){key=raw;value=nxt.slice(0,1200);sid=classify(key);i++}}
  if(sid&&value){out.push({slot:sid,maker:"",model:"",code:"",spec:value,raw:key+": "+value,line:sourceLine,reason:"Rozpoznano nazwę pola; zweryfikuj treść"});}
  else out.push({slot:"",maker:"",model:"",code:"",spec:(value||raw).slice(0,1200),raw:(key&&value?key+": "+value:raw).slice(0,1500),line:sourceLine,reason:ambiguous.test(key||raw)?"Nieustalona strona / niejednoznaczna kategoria":"Nie rozpoznano pola"});
  }return out;}

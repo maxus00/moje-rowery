@@ -22,12 +22,13 @@ export function parseRideXML(xml,filename,Parser=globalThis.DOMParser) {
   if(doc.getElementsByTagName("parsererror").length)throw Error("Niepoprawny plik XML.");
   const root=doc.documentElement;
   if(root.localName==="gpx"){
-    const rows=[];
+    const rows=[];let totalPoints=0;
     for(const trk of childrenLocal(root,"trk")){
       let km=0,allTimes=[];
       for(const seg of childrenLocal(trk,"trkseg")){
-        const points=childrenLocal(seg,"trkpt"); if(points.length>200000)throw Error("Zbyt wiele punktów trasy.");
-        km+=distanceKm(points.map(x=>[Number(x.getAttribute("lat")??NaN),Number(x.getAttribute("lon")??NaN)]));
+        const points=childrenLocal(seg,"trkpt");totalPoints+=points.length;if(totalPoints>200000)throw Error("Zbyt wiele punktów trasy (limit całego pliku).");
+        const coordinate=(pt,key)=>{const v=pt.getAttribute(key);return v===null||!v.trim()?NaN:Number(v);};
+        km+=distanceKm(points.map(x=>[coordinate(x,"lat"),coordinate(x,"lon")]));
         for(const pt of points){const t=firstText(pt,"time");if(t)allTimes.push(t)}
       }
       const start=allTimes.find(x=>safeTime(x)!==null); if(!start)continue;
