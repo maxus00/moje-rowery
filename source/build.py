@@ -23,7 +23,7 @@ def embed(name):
     assert "</script" not in code.lower(), f"Unsafe inline script delimiter in {name}"
     return code
 
-bundle = "\n".join(embed(name) for name in ("model.mjs", "importer.mjs", "rides.mjs", "app.mjs"))
+bundle = "\n".join(embed(name) for name in ("model.mjs", "importer.mjs", "rides.mjs", "accounts-bike.mjs", "accounts-bike-bridge.mjs", "app.mjs"))
 script_body = "\n" + bundle + "\n"
 # Exact immutable hash for the standalone inline module. The separate source
 # entry uses same-origin modules. No string eval or inline event attributes.

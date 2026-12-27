@@ -1,0 +1,41 @@
+.hobby-account-panel { display:grid; gap:.75rem; border:1px solid currentColor; border-radius:.9rem; padding:1rem; margin-block:1rem; }
+.hobby-account-panel h2,.hobby-account-panel h3,.hobby-account-panel p { margin:.3rem 0; }
+.hobby-account-panel button { display:block; min-height:44px; margin:.4rem 0; padding:.55rem .8rem; cursor:pointer; }
+.hobby-account-panel label { display:block; margin:.4rem 0; line-height:1.55; }
+.hobby-account-panel input[type=text],.hobby-account-panel select { min-height:44px; max-width:100%; }
+.hobby-account-panel details { border:1px solid currentColor; border-radius:.4rem; margin:.5rem 0; padding:.55rem; }
+.hobby-account-panel summary { cursor:pointer; padding:.3rem; }
+.hobby-account-panel pre { white-space:pre-wrap; overflow-wrap:anywhere; max-height:16rem; overflow:auto; font-size:.8rem; }
+.hobby-account-panel button:disabled { opacity:.55; cursor:default; }
+
+.hobby-logout-area { border-top: 1px solid currentColor; margin-top: 1.2rem; padding-top:.9rem; }
+
+/* Common account navigation: concise primary tasks; secondary tools are disclosed. */
+.hobby-account-panel .hobby-account-identity { font-weight:600; overflow-wrap:anywhere; }
+.hobby-account-panel .hobby-account-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.4rem; }
+.hobby-account-panel .hobby-account-actions button { width:100%; margin:.1rem 0; }
+.hobby-account-panel details > summary { min-height:44px; display:list-item; padding:.75rem .45rem; line-height:1.35; box-sizing:border-box; }
+.hobby-account-panel button,.hobby-account-panel input,.hobby-account-panel select,.hobby-account-panel summary { scroll-margin-block:1rem; }
+.hobby-account-panel :is(button,input,select,summary):focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+.hobby-account-panel label { min-height:44px; padding:.35rem 0; box-sizing:border-box; }
+.hobby-account-work:not([hidden]) { border-top:1px solid currentColor; padding-top:.75rem; }
+.hobby-upload-entry { border-top:1px solid currentColor; margin-top:.5rem; padding:.5rem 0; overflow-wrap:anywhere; }
+.hobby-upload-entry ul { padding-inline-start:1.3rem; }
+.hobby-upload-entry li { margin:.3rem 0; }
+.hobby-account-panel [role=status]:empty { margin:0; padding:0; }
+
+.hobby-account-panel input[type=checkbox] { width:auto; min-height:0; flex:none; margin-inline-end:.4rem; }
+
+/* Moje rowery: narrow/large layouts, native checkbox width, no forced overflow. */
+.hobby-account-panel { border-color:var(--line,#ccc); background:#fff; gap:.4rem; padding:.75rem; min-width:0; }
+.hobby-account-panel > div { min-width:0; }
+.hobby-account-panel details { border-color:var(--line,#ccc); margin:.35rem 0; padding:.25rem .4rem; min-width:0; }
+.hobby-account-panel input[type=checkbox] { width:1.15rem; min-height:0; height:1.15rem; margin:.1rem .5rem .1rem 0; vertical-align:middle; padding:0; flex:none; }
+.hobby-account-panel label:has(input[type=checkbox]) { min-height:44px; cursor:pointer; padding:.6rem 0; }
+.hobby-account-panel input[type=file] { max-width:100%; min-width:0; }
+.hobby-account-panel button { max-width:100%; white-space:normal; overflow-wrap:anywhere; }
+.hobby-account-panel .hobby-account-actions { grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr)); }
+.hobby-account-panel .hobby-upload-entry pre { max-width:100%; }
+.hobby-account-panel .hobby-account-identity { font-size:1rem; }
+.hobby-account-panel .hobby-account-work button { width:100%; }
+@media(min-width:768px) { .hobby-account-panel .hobby-account-work button { width:auto; } .hobby-account-panel { padding:1rem; } }

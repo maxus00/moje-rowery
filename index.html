@@ -1,13 +1,17 @@
-<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-eOdYoLLPGkgnQ12SpWQcMBpOxMvdPO7bmEXHf/wbL/c='; style-src 'unsafe-inline'; connect-src 'self'; worker-src 'self' blob:; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="color-scheme" content="light"><title>Moje rowery · pilot v2.1.2</title><style>
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-2HYT84cV1/M6ujTPdp1ZqwtN/Mqu9j7E4yBr3+vJtLA='; style-src 'self' 'unsafe-inline'; connect-src 'self'; worker-src 'self' blob:; img-src data: blob:; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="color-scheme" content="light"><title>Moje rowery · pilot v2.2.1</title><style>
 :root{color:#18120e;background:#f7f5f0;font-family:system-ui,-apple-system,sans-serif;--accent:#ffb400;--ink:#18120e;--muted:#65594a;--line:#dfd9cf;--soft:#fff1c4}*{box-sizing:border-box}body{margin:0}header{background:#000000;color:#fff;border-bottom:7px solid transparent;border-image:linear-gradient(90deg,#ffbe00,#ff8300,#ef1824) 1;padding:1.5rem max(1rem,env(safe-area-inset-left))}.headrow{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1120px;margin:auto}h1{font-size:clamp(1.7rem,5vw,2.4rem);margin:.1rem 0}header p{margin:.4rem 0 0;color:#f5e0b3;font-size:.95rem}main{max-width:1120px;margin:auto;padding:1rem}.notice{background:#fff7e2;border:1px solid #eebb54;border-radius:12px;padding:.9rem;font-size:.94rem;color:#5c3900}.bar,.row,.actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}.bar{margin:1rem 0}.bar select{flex:1;min-width:170px}.row{justify-content:space-between}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1rem;margin:.75rem 0;box-shadow:0 2px 6px #18120e08}h2,h3,p{overflow-wrap:anywhere}h2{font-size:1.25rem;margin:.3rem 0 .6rem}h3{font-size:1rem;margin:.4rem 0}p{margin:.5rem 0}button,input,select,textarea{font:inherit;font-size:16px}button{border:1px solid #ccc2b2;background:white;color:var(--ink);border-radius:10px;padding:.62rem .8rem;min-height:44px;cursor:pointer}button.primary,button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#14100a}button:disabled{opacity:.5;cursor:not-allowed}button.danger{color:#b81821;border-color:#f2b1ad}input,select,textarea{width:100%;padding:.69rem;border:1px solid #c6bdb0;background:#fff;border-radius:9px;color:var(--ink);min-height:44px}label{display:block;font-weight:650;font-size:.9rem;margin:.75rem 0 .25rem}textarea{min-height:82px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:.8rem;margin-top:.7rem}.card{border:1px solid var(--line);border-radius:12px;padding:.8rem;min-width:0}.tag{display:inline-block;background:var(--soft);border-radius:24px;padding:.25rem .55rem;font-size:.76rem;font-weight:700;color:#564000}.tag.pending{background:#ffdf95;color:#713c00}.tag.unknown{background:#e9e7e1;color:#5f564a}.muted,small{color:var(--muted);font-size:.88rem}.tabs{display:flex;gap:.4rem;overflow:auto;white-space:nowrap;padding:.2rem 0}.tabs button{flex:0 0 auto}.summary{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}.summary span{border-radius:8px;background:var(--soft);padding:.5rem .7rem;font-size:.88rem}.details{white-space:pre-wrap;overflow-wrap:anywhere}.history{font-size:.9rem;border-top:1px solid var(--line);margin-top:.7rem;padding-top:.7rem}dialog{border:1px solid var(--line);border-radius:16px;max-width:min(96vw,600px);width:100%;max-height:90dvh;padding:1.2rem;overflow:auto;color:var(--ink);box-shadow:0 10px 60px #0003}dialog::backdrop{background:#00000099}dialog .actions{position:sticky;bottom:-1.2rem;background:#fff;padding:.75rem 0}summary{cursor:pointer;padding:.5rem 0}.err{color:#bd101b;font-weight:bold}.help{font-size:.9rem}#status{min-height:1.2rem;color:#7a4000}.hidden{display:none!important}@media(min-width:780px){main{padding:1.5rem}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body><header><div class="headrow"><div><div style="font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#ffbf2c">Warsztat rowerowy</div><h1>Moje rowery</h1><p>Specyfikacja · części · historia zmian</p></div><button id="help" aria-label="Instrukcja">ⓘ Instrukcja</button></div></header>
-<main><div class="notice"><strong>Wersja testowa v2.1.2 – kartoteka lokalna.</strong> Tu można testować na danych przykładowych. Brak kont i synchronizacji: dane są tylko w pamięci tej sesji. Zapis pliku JSON to prywatna kopia testowa. Dokumenty są odczytywane lokalnie. Nie publikuj kopii faktur ani danych osobowych. Przed zamknięciem strony zapisz prywatną kopię JSON.</div>
-<p id="backup-state" role="status" class="muted">Dane tylko w tej sesji. Zapisz kopię po wprowadzeniu zmian.</p><div class="bar"><button id="add-bike" class="primary">＋ Dodaj rower</button><button id="identify-bike">Rozpoznaj z faktury</button><select id="bike" aria-label="Wybierz rower"></select><button id="edit-bike">Edytuj dane</button><button id="demo">Dane przykładowe</button></div>
+
+[hidden]{display:none!important}.workspace{background:white;border:1px solid var(--line);border-radius:14px;padding:.65rem .8rem;margin:.75rem 0;display:grid;grid-template-columns:1fr;gap:.45rem}.workspace-mode{display:flex;gap:.4rem}.workspace-mode button{flex:1}.workspace label{margin:.1rem 0 .25rem}.compact-controls{display:flex;gap:.5rem;align-items:end;flex-wrap:wrap}.compact-controls>div{flex:1;min-width:170px}.compact-controls button{flex:0 0 auto}.summary-title{font-weight:650}.card-detail{border-top:1px solid var(--line);margin-top:.7rem}.card-detail>summary{color:var(--muted);font-size:.92rem}.compact-help{font-size:.88rem;color:var(--muted)}body[data-mode=compact] .full-note{display:none}body[data-mode=compact] .bar{margin:.6rem 0}body[data-mode=compact] .panel{padding:.8rem}body[data-mode=compact] .grid{grid-template-columns:minmax(0,1fr);gap:.45rem}body[data-mode=compact] .card{padding:.65rem .8rem;background:#fff}body[data-mode=compact] .identity-details:not([open]){margin:.1rem 0}body[data-mode=compact] .headrow h1{font-size:clamp(1.4rem,4vw,2rem)}body[data-mode=compact] header{padding:.75rem max(1rem,env(safe-area-inset-left))}.quick-actions{display:flex;gap:.4rem;flex-wrap:wrap}.quick-actions button{flex:1 1 140px}.section-tools{display:grid;gap:.3rem}.section-tools .row label{margin:0}.section-tools input{flex:1}.section-tools .row{justify-content:flex-start}.tutorial-video{width:100%;max-height:min(65dvh,640px);background:#111;border-radius:10px;margin:.5rem 0;display:block}.tutorial-cover{background:#151412;color:white;border-radius:12px;padding:1.2rem;border-top:5px solid var(--accent)}.tutorial-cover p{color:#f5e0b3}.tutorial-cover button{width:100%;margin-top:.6rem}.tutorial-modal .actions{justify-content:space-between}.tutorial-modal a{color:#894700}.tutorial-modal .actions button{min-width:120px}.tutorial-modal h2{margin:0 0 .6rem}body[data-mode=full] .bike-more>summary{display:none}.bike-more{flex:1 1 100%}body[data-mode=compact] .bike-more{margin-top:.1rem}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #aa5700;outline-offset:3px}
+@media(min-width:780px){.workspace{grid-template-columns:minmax(170px,1fr) 2fr;align-items:center}.workspace-mode{max-width:320px}body[data-mode=compact] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><link rel="stylesheet" href="accounts-panel.css?v=5c27e62c390ef86b"></head><body data-mode="compact"><header><div class="headrow"><div><div style="font-size:.78rem;letter-spacing:.15em;text-transform:uppercase;color:#ffbf2c">Warsztat rowerowy</div><h1>Moje rowery</h1><p>Specyfikacja · części · historia zmian</p></div><button id="help" aria-label="Instrukcja">? Instrukcja</button></div></header>
+<main><div id="hobby-account-root"><section class="panel"><h2>Moje konto</h2><p>Tryb gościa. Sprawdzam dostępność logowania…</p></section></div><div id="private-ui"><div class="notice"><strong>v2.2.1 · gość lub oddzielne konto.</strong> Zapisz kopię JSON przed zamknięciem. <span class="full-note">Dokumenty są odczytywane lokalnie. Nie publikuj kopii faktur ani danych osobowych.</span></div>
+<div class="workspace" aria-label="Tryb widoku i nawigacja"><div class="workspace-mode" role="group" aria-label="Tryb widoku"><button id="mode-compact" type="button" aria-pressed="true">Kompaktowy</button><button id="mode-full" type="button" aria-pressed="false">Pełny</button></div><div id="compact-nav" class="compact-controls"><div><label for="module-select">Co chcesz teraz zrobić?</label><select id="module-select" aria-label="Wybierz zadanie"></select></div></div></div>
+<p id="backup-state" role="status" class="muted">Dane tylko w tej sesji. Zapisz kopię po wprowadzeniu zmian.</p><div class="bar" id="bike-bar"><button id="add-bike" class="primary">＋ Dodaj rower</button><select id="bike" aria-label="Wybierz rower"></select><details id="bike-more" class="bike-more"><summary>Więcej działań</summary><div class="quick-actions"><button id="identify-bike">Rozpoznaj z faktury</button><button id="edit-bike">Edytuj dane</button><button id="demo">Dane przykładowe</button></div></details></div>
 <section id="identity" class="panel"></section>
-<div class="tabs" role="group" aria-label="Sekcje"><button data-tab="current" aria-pressed="true">Części roweru</button><button data-tab="factory" aria-pressed="false">Fabryczne</button><button data-tab="purchases" aria-pressed="false">Zakupy do weryfikacji</button><button data-tab="spares" aria-pressed="false">Zapas</button><button data-tab="workshop" aria-pressed="false">Warsztat i eksploatacja</button><button data-tab="service" aria-pressed="false">Przeglądy i serwis</button><button data-tab="rides" aria-pressed="false">Aktywności</button><button data-tab="docs" aria-pressed="false">Dokumenty</button><button data-tab="import" aria-pressed="false">Wczytaj specyfikację</button><button data-tab="ai" aria-pressed="false">Moje AI</button><button data-tab="group" aria-pressed="false">Grupy</button><button data-tab="history" aria-pressed="false">Historia</button><button data-tab="search" aria-pressed="false">🔎 Dobór części</button></div>
-<div class="row"><button id="show-all" aria-pressed="false">Pokaż wszystkie kategorie</button><button id="custom-slot">＋ Własny element</button></div><div class="row"><label for="filter">Szukaj pozycji</label><input id="filter" type="search" placeholder="np. suport, kaseta, hamulec…"></div><div id="view"></div>
-<section class="panel"><h2>Kopia i prywatność</h2><p class="muted">JSON zawiera wszystkie wprowadzone dane tej sesji; przechowuj prywatnie. Udostępnienie pojedynczej specyfikacji nie obejmuje danych zakupu, numeru ramy i uwag. W przyszłości zalogowane konta otrzymają oddzielne zapisy i kontrolowane udostępnianie.</p><div class="actions"><button id="export">Zapisz kopię JSON</button><button id="import">Wczytaj kopię JSON</button><input id="file" class="hidden" type="file" accept=".json,application/json"></div></section><p id="status" role="status"></p></main>
-<dialog id="modal" aria-labelledby="modalTitle"><form id="form"><h2 id="modalTitle"></h2><div id="fields"></div><p class="err" id="error" role="alert"></p><div class="actions"><button id="submit" class="primary" type="submit">Zapisz w sesji</button><button id="cancel" type="button">Anuluj</button></div></form></dialog><script type="module">
+<div id="full-tabs" class="tabs" role="group" aria-label="Sekcje"><button data-tab="current" aria-pressed="true">Części roweru</button><button data-tab="factory" aria-pressed="false">Fabryczne</button><button data-tab="purchases" aria-pressed="false">Zakupy do weryfikacji</button><button data-tab="spares" aria-pressed="false">Zapas</button><button data-tab="workshop" aria-pressed="false">Warsztat i eksploatacja</button><button data-tab="service" aria-pressed="false">Przeglądy i serwis</button><button data-tab="rides" aria-pressed="false">Aktywności</button><button data-tab="docs" aria-pressed="false">Dokumenty</button><button data-tab="import" aria-pressed="false">Wczytaj specyfikację</button><button data-tab="ai" aria-pressed="false">Moje AI</button><button data-tab="group" aria-pressed="false">Grupy</button><button data-tab="history" aria-pressed="false">Historia</button><button data-tab="search" aria-pressed="false">🔎 Dobór części</button></div>
+<div class="section-tools" id="section-tools"><div class="row" id="component-tools"><button id="show-all" aria-pressed="false">Pokaż wszystkie kategorie</button><button id="custom-slot">＋ Własny element</button></div><div class="row" id="search-tools"><label for="filter">Szukaj pozycji</label><input id="filter" type="search" placeholder="np. suport, kaseta, hamulec…"></div></div><div id="view"></div>
+<section class="panel"><h2>Kopia i prywatność</h2><details class="compact-help"><summary>Jak bezpiecznie zapisać kartotekę?</summary><p class="muted">JSON zawiera wszystkie wprowadzone dane tej sesji; przechowuj prywatnie. Udostępnienie pojedynczej specyfikacji nie obejmuje danych zakupu, numeru ramy i uwag. Zalogowane konto ma oddzielne zapisy, po jawnym potwierdzeniu. Udostępnianie wyłącznie wybranych pól.</p></details><div class="actions"><button id="account-preview">Prywatny podgląd pól technicznych</button><button id="export">Zapisz kopię JSON</button><button id="import">Wczytaj kopię JSON</button><input id="file" class="hidden" type="file" accept=".json,application/json"></div></section><p id="status" role="status"></p></div></main>
+<dialog id="modal" aria-labelledby="modalTitle"><form id="form"><h2 id="modalTitle"></h2><div id="fields"></div><p class="err" id="error" role="alert"></p><div class="actions"><button id="submit" class="primary" type="submit">Zapisz w sesji</button><button id="cancel" type="button">Anuluj</button></div></form></dialog><dialog id="tutorial-modal" data-tutorial-narration="bike" class="tutorial-modal" aria-labelledby="tutorial-title"><h2 id="tutorial-title">Witaj w Moje rowery!</h2><div id="tutorial-cover" class="tutorial-cover"><h3>Samouczek wideo</h3><p>W kilka kroków: od dodania roweru przez części i serwis do zapisu kopii. Przykład jest fikcyjny. Film ma polskie napisy i opcjonalnego lektora z głosem urządzenia.</p><button id="tutorial-play" data-tutorial-play class="primary" type="button">▶ Odtwórz film</button></div><video id="tutorial-video" class="tutorial-video" controls playsinline preload="none" hidden aria-label="Samouczek wideo Moje rowery"></video><div class="tutorial-narration-controls"><button type="button" data-tutorial-voice-toggle aria-pressed="false" style="min-height:44px">Lektor: wyłączony</button><p class="muted" data-tutorial-voice-status role="status" aria-live="polite">Napisy po polsku są zawsze dostępne.</p></div><p id="tutorial-status" class="muted" role="status">Film zostanie pobrany dopiero po wybraniu odtwarzania.</p><div class="actions"><a href="./instrukcja.pdf" target="_blank" rel="noopener noreferrer">Instrukcja PDF ↗</a><button type="button" id="tutorial-close">Pomiń / zamknij</button></div></dialog><script type="module">
 const SCHEMA = 1;
 const SLOTS = [
  ["frame","Rama"],["fork","Widelec"],["shock","Amortyzator tylny"],
@@ -354,7 +358,350 @@ function parseRideXML(xml,filename,Parser=globalThis.DOMParser) {
   throw Error("Obsługiwane formaty: GPX i TCX. FIT oraz XML Apple Health nie są jeszcze importowane.");
 }
 
-let data=empty(), bid="",tab="current",query="",showAll=false;
+
+/* The adapter never contacts a provider. Backend authentication and access control
+   must be verified outside this code; a user ID supplied by the UI is not proof. */
+const APP_ID='bikes';
+const copy=v=>JSON.parse(JSON.stringify(v));
+const string=v=>JSON.stringify(v);
+const guest='guest';
+const hasRows=d=>Boolean(d.bikes.length||d.purchases.length||d.groups.length);
+const count=d=>({bikes:d.bikes.length,purchases:d.purchases.length,groups:d.groups.length});
+const requireText=v=>typeof v==='string'&&v.length>0&&v.length<=200;
+const token=()=>globalThis.crypto.randomUUID();
+const scopeName=id=>`account:${id}`;
+const SNAPSHOT_VERSION=1;
+function asLocal(value){
+ if(value?.app===APP_ID&&value?.kind==='snapshot'&&value?.version===SNAPSHOT_VERSION){const d=validate(value.data);d.groups=d.groups.map(g=>({...g,logo:''}));return d;}
+ if(value?.app!==undefined)throw Error('Kopia należy do innej aplikacji lub wersji.');
+ return validate(value);
+}
+function cloudSnapshot(local){
+ const d=validate(local); // cloned and positively validated by domain model
+ // Group logos are local, base64-encoded binary; all references are text, no PDFs.
+ d.groups=d.groups.map(g=>({...g,logo:''}));
+ return {version:SNAPSHOT_VERSION,app:APP_ID,kind:'snapshot',data:d};
+}
+function mergeData(oldData,newData,{remote=false}={}){
+ const old=validate(oldData),incoming=asLocal(newData);
+ const conflicts=[],added={bikes:0,purchases:0,groups:0};
+ for(const field of Object.keys(added)){
+  const map=new Map(old[field].map(item=>[item.id,item]));
+  for(const item of incoming[field]){
+   if(!map.has(item.id)){old[field].push(item);map.set(item.id,item);added[field]++;continue;}
+   const local=map.get(item.id);
+   // A cloud snapshot deliberately omits binary logo. Keep the local original.
+   const equal=remote&&field==='groups'?string({...local,logo:''})===string({...item,logo:''}):string(local)===string(item);
+   if(!equal)conflicts.push({collection:field,id:item.id});
+  }
+ }
+ if(conflicts.length)throw Error('Konflikt identyfikatorów ('+conflicts.map(c=>c.collection).join(', ')+'). Nie nadpisano żadnego rekordu; wybierz lokalną lub chmurową wersję po zapisaniu kopii.');
+ // This catches purchase references, over-allocation, identical source keys and slot/factory links.
+ return {data:validate(old),added};
+}
+const BIKE_FIELDS=['brand','model','year','frameSize','color','kind','drive','catalogSku'];
+const PART_FIELDS=['maker','model','code','spec','parameters'];
+// Freeform data can contain private text accidentally. Deny high-risk labels/values
+// and always require a separate visible per-field review before a share can be confirmed.
+const sensitive=/(?:\b(?:serial|sn|imei|vin|gps|lat|lon|latitude|longitude|wsp[oó]łrz[eę]dne|trasa|e-?mail|adres|invoice|faktura|faktury|koszt|cena|price|paragon|receipt|zam[oó]wieni|order|password|token|nr\s*ramy|numer\s*(?:ramy|seryjn))\b|(?:https?:\/\/|file:\/\/|@[a-z\d.-]+\.[a-z]{2,}|\b\d+[,.]?\d*\s*(?:z[łl]|pln|eur|usd)\b))/iu;
+function safeTechnical(value){
+ if(typeof value==='string')return sensitive.test(value)?null:value;
+ if(Array.isArray(value))return value.filter(x=>x&&typeof x==='object'&&['title','value','unit'].every(k=>typeof x[k]==='string'&&!sensitive.test(x[k]))).map(({title,value,unit})=>({title,value,unit}));
+ return null;
+}
+function selectFields(record,allowed,fields){
+ if(!Array.isArray(fields)||!fields.length||fields.some(f=>!allowed.includes(f)))throw Error('Wybierz jawnie co najmniej jedno dozwolone pole.');
+ const out={};for(const k of new Set(fields)){
+  const safe=safeTechnical(record[k]);
+  if(safe===null)throw Error('Pole '+k+' może zawierać dane prywatne. Nie można go dołączyć bez oczyszczenia.');
+  if(Array.isArray(record[k])&&safe.length!==record[k].length)throw Error('Pole '+k+' zawiera parametry prywatne. Usuń je z wyboru lub popraw specyfikację.');
+  out[k]=copy(safe);
+ }
+ return out;
+}
+function canonicalPayload(values,kind){
+ const out={};
+ for(const [key,value] of Object.entries(values)){
+  const name=({kind:'type',drive:'electric',catalogSku:'specification',code:'partNumber',spec:'specification',parameters:'dimensions'})[key]||key;
+  if(key==='drive')out[name]=value==='unknown'?null:value==='electric';
+  else if(key==='parameters')out[name]=value.map(x=>[x.title,x.value,x.unit].filter(Boolean).join(': ')).join('; ');
+  else if(key==='catalogSku')out[name]='Kod katalogowy: '+value;
+  else out[name]=value;
+  if(string(out[name]).length>4000)throw Error('Pole '+key+' jest zbyt długie do bezpiecznego udostępnienia.');
+ }
+ return out;
+}
+function rejectKnownSerial(data,serial){
+ if(typeof serial==='string'&&serial.length>=4&&string(data).toLowerCase().includes(serial.toLowerCase()))throw Error('Wybrane pole zawiera prywatny numer ramy.');
+ return data;
+}
+function partRows(d){
+ const rows=[];
+ for(const b of d.bikes){
+  const slots=bikeSlots(b,true);
+  for(const [sid,title] of slots){
+   const h=current(d,b.id,sid);
+   if(h?.type==='install')rows.push({id:`installed:${b.id}:${h.id}`,bikeId:b.id,kind:'bike_part',title,provenance:'installed',part:h.part});
+  }
+  for(const f of b.factory){
+   rows.push({id:`factory:${b.id}:${f.id}`,bikeId:b.id,kind:'bike_part',title:slots.find(s=>s[0]===f.slot)?.[1]||'Część roweru',provenance:f.state==='confirmed'?'factory-confirmed':'catalogue-candidate',part:f.part});
+  }
+ }
+ return rows;
+}
+function bikeSharePreview(data,selection){
+ const d=validate(data);const s=selection??{};
+ const visibility=s.visibility??'private'; if(!['private','selected','all'].includes(visibility))throw Error('Nieznana widoczność.');
+ if(visibility==='all'&&!s.confirmAll)throw Error('Potwierdź udostępnienie wszystkim zalogowanym użytkownikom.');
+ if(visibility==='selected'&&(!Array.isArray(s.recipients)||!s.recipients.length||s.recipients.length>100||s.recipients.some(x=>!requireText(x))||new Set(s.recipients).size!==s.recipients.length))throw Error('Wskaż konkretne konta odbiorców.');
+ const access={visibility,recipients:visibility==='selected'?copy(s.recipients):[]};
+ if(s.kind==='bike_part'){
+  const p=partRows(d).find(r=>r.id===s.id);if(!p)throw Error('Brak wybranej części.');
+  // Custom slot name is potentially private. Use a generic, nonidentifying title.
+  const data=canonicalPayload(selectFields(p.part,PART_FIELDS,s.fields),'bike_part');rejectKnownSerial(data,d.bikes.find(b=>b.id===p.bikeId)?.serial);return {kind:'bike_part',title:'Specyfikacja części roweru',data,...access};
+ }
+ if(s.kind==='bike'){
+  const b=d.bikes.find(row=>row.id===s.id);if(!b)throw Error('Brak wybranego roweru.');
+  const values=canonicalPayload(selectFields(b,BIKE_FIELDS,s.fields),'bike');
+  if(s.parts!==undefined){
+   if(!Array.isArray(s.parts)||s.parts.length>100)throw Error('Nieprawidłowy wybór części.');
+   const parts=partRows(d).filter(p=>p.bikeId===b.id),ids=new Set();
+   values.components=s.parts.map(row=>{if(!row||ids.has(row.id))throw Error('Powtórzona część.');ids.add(row.id);const p=parts.find(x=>x.id===row.id);if(!p)throw Error('Część nie należy do wybranego roweru.');const selected=canonicalPayload(selectFields(p.part,PART_FIELDS,row.fields),'bike_part');return {type:p.provenance,...selected};});
+  }
+  rejectKnownSerial(values,b.serial);return {kind:'bike',title:'Specyfikacja roweru',data:values,...access};
+ }
+ throw Error('Nieobsługiwany typ udostępnienia.');
+}
+
+function createBikeAccountsAdapter({read,write,closeEntry=()=>{},authorizeSession=async()=>null}={}){
+ if(typeof read!=='function'||typeof write!=='function')throw Error('Brak adaptera danych.');
+ const scopes=new Map(),detached=new Map();let scope=guest,generation=0;let pending=null,scopePlan=null;
+ const local=()=>validate(read());
+ const currentScope=()=>({scope,epoch:generation,isGuest:scope===guest});
+ const ensureActive=expected=>{if(!expected||expected.scope!==scope||expected.epoch!==generation)throw Error('Konto lub sesja została zmieniona. Ponów operację.');};
+ function getLocalSnapshot(){return cloudSnapshot(local());}
+ function getPrivateBackup(){return copy(local());}
+ function listRecords(){
+  const d=local();return [...d.bikes.map(row=>({id:row.id,kind:'bike',title:row.name,fields:[...BIKE_FIELDS]})),...partRows(d).map(({id,kind,title,bikeId,provenance})=>({id,kind,title,bikeId,provenance,fields:[...PART_FIELDS]}))];
+ }
+ function getRecordPayload(localId){
+  const d=local();
+  function safeCanonical(source,keys,serial,kind){
+   const payload={};
+   for(const k of keys){try{const one=canonicalPayload(selectFields(source,keys,[k]),kind);rejectKnownSerial(one,serial);for(const [name,value] of Object.entries(one))if(value!==''&&value!==null)payload[name]=value;}catch{/* unsafe/too long free text stays only in private full snapshot */}}
+   return payload;
+  }
+  const b=d.bikes.find(row=>row.id===localId);
+  if(b){const payload=safeCanonical(b,BIKE_FIELDS,b.serial,'bike');
+   // A model-based name avoids sending personal rower names or frame numbers in shareable fields.
+   payload.name=[payload.brand,payload.model].filter(Boolean).join(' ')||'Specyfikacja roweru';
+   const candidates=partRows(d).filter(p=>p.bikeId===b.id),components=[];
+   if(candidates.length<=200){for(const p of candidates){const tech=safeCanonical(p.part,PART_FIELDS,b.serial,'bike_part');delete tech.specification; // backend nested whitelist excludes free description
+    if(Object.keys(tech).length)components.push({type:p.provenance,...tech});}
+    if(components.length)payload.components=components;
+   } // longer garages can upload parts individually; never silently truncate a shared composition.
+   return payload;
+  }
+  const p=partRows(d).find(r=>r.id===localId);if(!p)throw Error('Nie znaleziono lokalnego rekordu. Odśwież podgląd.');
+  const payload=safeCanonical(p.part,PART_FIELDS,d.bikes.find(x=>x.id===p.bikeId)?.serial,'bike_part');
+  payload.name=[payload.maker,payload.model,payload.partNumber].filter(Boolean).join(' ')||'Specyfikacja części roweru';
+  payload.type=p.provenance; // catalogue candidate vs installed state at the time of upload, not a compatibility guarantee.
+  return payload;
+ }
+ function previewImport(snapshot,{mode='merge'}={}){
+  if(!['merge','replace'].includes(mode))throw Error('Nieobsługiwany tryb wczytania.');
+  const old=local(),incoming=asLocal(snapshot),remote=snapshot?.app===APP_ID;
+  const candidate=mode==='merge'?mergeData(old,snapshot,{remote}):{data:incoming,added:count(incoming)};
+  if(new TextEncoder().encode(JSON.stringify(candidate.data)).length>16*1024*1024)throw Error("Kartoteka po połączeniu przekracza 16 MiB. Nie zmieniono danych.");
+  // The downloaded backup includes everything, even locally stored logos.
+  pending={planId:token(),scope,epoch:generation,baseline:string(old),incoming:string(incoming),remote,mode,backup:old,backupId:null,result:candidate.data,needsBackup:hasRows(old)};
+  return {planId:pending.planId,mode,scope:currentScope(),before:count(old),incoming:count(incoming),after:count(candidate.data),added:candidate.added,needsBackup:pending.needsBackup};
+ }
+ function backupForImport(plan){
+  if(!pending||plan?.planId!==pending.planId)throw Error('Nieaktualny podgląd wczytania.');
+  ensureActive(plan.scope);if(string(local())!==pending.baseline)throw Error('Dane zmieniły się od podglądu; przygotuj nową kopię.');
+  pending.backupId=token();return {backupId:pending.backupId,planId:pending.planId,data:copy(pending.backup)};
+ }
+ function applyImportedSnapshot(snapshot,{mode='merge',confirmed=false,backupConfirmed=false,planId,backupId,expectedScope}={}){
+  if(!confirmed)throw Error('Potwierdź zakres wczytywania.');ensureActive(expectedScope);
+  if(!pending||pending.planId!==planId||pending.mode!==mode||pending.scope!==scope||pending.epoch!==generation)throw Error('Wymagany aktualny podgląd.');
+  if(pending.remote!==(snapshot?.app===APP_ID)||string(asLocal(snapshot))!==pending.incoming||string(local())!==pending.baseline)throw Error('Dane zmieniły się od podglądu. Przygotuj operację ponownie.');
+  if(pending.needsBackup&&(!backupConfirmed||!backupId||backupId!==pending.backupId))throw Error('Najpierw zapisz pełną kopię prywatną i potwierdź jej zapis.');
+  const next=copy(pending.result);pending=null;write(next,{reason:'import',scope:currentScope()});return count(next);
+ }
+ const prepareScopeSwitch=async(session)=>{
+  // Verified identity must be derived by the real provider e.g. getVerifiedSession(),
+  // not from an arbitrary client-side user ID or session object.
+  const started=currentScope(); const verified=session===null?null:await authorizeSession(session);
+  ensureActive(started);
+  if(session!==null&&(!verified||!requireText(verified.userId)))throw Error('Nie zweryfikowano konta; logowanie nie jest skonfigurowane.');
+  const target=verified?scopeName(verified.userId):guest;
+  const old=local(); const planId=token();
+  scopePlan={planId,from:scope,to:target,epoch:generation,baseline:string(old),needsBackup:target!==scope&&hasRows(old),backupId:null};
+  return {planId,scope:currentScope(),target:target===guest?'guest':'account',needsBackup:scopePlan.needsBackup,counts:count(old)};
+ };
+ function backupForScopeSwitch(plan){
+  if(!scopePlan||plan?.planId!==scopePlan.planId)throw Error('Nieaktualne przełączenie.');ensureActive(plan.scope);
+  const data=local();if(string(data)!==scopePlan.baseline)throw Error('Dane zmieniły się od podglądu.');scopePlan.backupId=token();return {backupId:scopePlan.backupId,planId:scopePlan.planId,data:copy(data)};
+ }
+ function switchScope(plan,{confirmed=false,backupConfirmed=false,backupId}={}){
+  if(!confirmed||!scopePlan||scopePlan.planId!==plan?.planId)throw Error('Potwierdź przełączenie sesji.');ensureActive(plan.scope);
+  const old=local();if(string(old)!==scopePlan.baseline)throw Error('Dane zmieniły się od podglądu.');
+  if(scopePlan.needsBackup&&(!backupConfirmed||!backupId||backupId!==scopePlan.backupId))throw Error('Brak potwierdzonej kopii danych obecnej sesji.');
+  const target=scopePlan.to;scopePlan=null;if(target===scope)return currentScope();
+  // Preserve the guest working copy on this tab only. Authenticated data is not
+  // retained after leaving an account; restore it only from the verified account backend.
+  if(scope===guest)scopes.set(guest,copy(old));
+  else scopes.delete(scope);
+  pending=null;scope=target;generation++;closeEntry();
+  const recovered=scope!==guest?detached.get(scope):null;if(recovered)detached.delete(scope);
+  write(scope===guest?(scopes.get(guest)||empty()):(recovered||empty()),{reason:'scope',scope:currentScope(),restoredDetached:!!recovered});
+  return currentScope();
+ }
+ function forceExitAccount(uid){
+  if(scope===guest)return currentScope();
+  if(scope!==scopeName(uid))throw Error('Nie można wyczyścić innego zakresu konta.');
+  // Auth loss/logout: never keep account records visible. Keep a detached in-memory
+  // draft only, accessible again after verification of this same account in this tab.
+  const old=local();if(hasRows(old))detached.set(scope,copy(old));
+  pending=null;scopePlan=null;scope=guest;generation++;closeEntry();
+  write(scopes.get(guest)||empty(),{reason:'scope',scope:currentScope(),detached:hasRows(old)});return currentScope();
+ }
+ return Object.freeze({app:APP_ID,getLocalSnapshot,getPrivateBackup,listRecords,getRecordPayload,forceExitAccount,previewImport,backupForImport,applyImportedSnapshot,currentScope,ensureActive,prepareScopeSwitch,backupForScopeSwitch,switchScope,selectShare:selection=>bikeSharePreview(local(),selection)});
+}
+
+const validUid=v=>typeof v==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+const snapshotLocalId='garage:v1';
+async function recordBackendId(id){
+ if(id.length<=160)return id;
+ const bytes=new TextEncoder().encode(id),hash=await globalThis.crypto.subtle.digest('SHA-256',bytes);
+ return 'bike-record:'+Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('');
+}
+// Derive the preview from the exact selected payload, never the current working
+// state. A title alone cannot disclose identifiers, history or private notes.
+function describeBikeSnapshot(snapshot){
+ if(snapshot?.version!==1||snapshot?.app!=='bikes'||snapshot?.kind!=='snapshot')return ['Nieznany format kopii; rozwiń dokładną zawartość przed zatwierdzeniem.'];
+ const d=snapshot.data;
+ if(!d||!Array.isArray(d.bikes)||!Array.isArray(d.purchases)||!Array.isArray(d.groups))return ['Nieznany zakres danych; rozwiń dokładną zawartość przed zatwierdzeniem.'];
+ const bikes=d.bikes,parts=bikes.flatMap(b=>[...b.factory.map(f=>f.part),...b.history.filter(h=>h.type==='install').map(h=>h.part)]);
+ const documents=bikes.flatMap(b=>b.documents),services=bikes.flatMap(b=>b.services),rides=bikes.flatMap(b=>b.rides),changes=bikes.flatMap(b=>b.history);
+ const allParts=[...parts,...d.purchases.map(p=>p.part)];
+ const noteCount=bikes.filter(b=>b.notes).length+documents.filter(x=>x.note).length+services.filter(x=>x.note).length+rides.filter(x=>x.note).length+changes.filter(x=>x.note).length+d.purchases.filter(x=>x.reviewNote).length+allParts.filter(x=>x.source?.note).length+d.groups.filter(x=>x.description).length;
+ return [
+  'Kartoteki rowerów: '+bikes.length+' (nazwy, dane techniczne, własne pola i pozycje). Numery ramy: '+bikes.filter(b=>b.serial).length+'.',
+  'Części fabryczne: '+bikes.reduce((n,b)=>n+b.factory.length,0)+'; wpisy historii montażu i demontażu: '+changes.length+' (specyfikacje, parametry, źródła i odnośniki).',
+  'Dokumenty: '+documents.length+' (tytuły, daty, odnośniki i opisy, bez plików PDF). Serwisy: '+services.length+' (terminy, wykonawcy, koszty, odnośniki). Aktywności: '+rides.length+' (daty, dystans, czas, źródło, urządzenie i odnośnik).',
+  'Zakupy: '+d.purchases.length+' (części, ilości, decyzje, sprzedawcy, numery zamówień i daty). Grupy: '+d.groups.length+' (nazwy i opisy; logo nie jest wysyłane).',
+  'Wypełnione pola uwag i opisów prywatnych: '+noteCount+'. Zapis obejmuje również ich treść. Rozwiń dokładną zawartość, jeżeli chcesz sprawdzić poszczególne wartości.'
+ ];
+}
+function createBikeAccountBridge({read,write,closeEntry=()=>{},lockUi=()=>{}}){
+ let challenge=null,locked=false;
+ const adapter=createBikeAccountsAdapter({read,write,closeEntry,authorizeSession:async supplied=>{
+  if(!challenge||supplied!==challenge)return null;
+  const verified=await supplied.verify();
+  if(challenge!==supplied||!verified?.verified||verified.uid!==supplied.uid||!validUid(verified.uid))return null;
+  return {userId:verified.uid};
+ }});
+ const readable=()=>{if(locked)throw Error('Dostęp do kartoteki wstrzymany na czas weryfikacji konta.');};
+ const account=()=>{readable();if(adapter.currentScope().isGuest)throw Error('Ta operacja wymaga zweryfikowanego konta.');};
+ function isAccountScope(uid){return validUid(uid)&&adapter.currentScope().scope===`account:${uid}`;}
+ function setPrivateUiLocked(value){locked=!!value;lockUi(locked);}
+ async function enterAccount(session,{authorizeSession,confirmed=false,backupConfirmed=false}={}){
+  if(!confirmed||!backupConfirmed||!session?.verified||!validUid(session.uid)||typeof authorizeSession!=='function')throw Error('Zabezpiecz dane i potwierdź zweryfikowane konto.');
+  if(!adapter.currentScope().isGuest&&!isAccountScope(session.uid))throw Error('Najpierw wyjdź z poprzedniego konta.');
+  const ownChallenge={uid:session.uid,verify:authorizeSession};challenge=ownChallenge;
+  try{const plan=await adapter.prepareScopeSwitch(ownChallenge);if(challenge!==ownChallenge)throw Error('Przełączanie anulowane.');const backup=plan.needsBackup?adapter.backupForScopeSwitch(plan):null;
+   return adapter.switchScope(plan,{confirmed:true,backupConfirmed:true,backupId:backup?.backupId});
+  }finally{if(challenge===ownChallenge)challenge=null;}
+ }
+ function exitAccount({forced=false,uid}={}){
+  challenge=null;if(adapter.currentScope().isGuest)return adapter.currentScope();
+  if(!forced||!isAccountScope(uid))throw Error('Poprzednie konto nie zostało jednoznacznie zweryfikowane do wyjścia.');
+  return adapter.forceExitAccount(uid);
+ }
+ async function listRecords(){account();const start=adapter.currentScope();const rows=adapter.listRecords();const result=await Promise.all(rows.map(async row=>({...row,localId:await recordBackendId(row.id)})));account();adapter.ensureActive(start);return result;}
+ async function getRecordPayload(localId){account();const start=adapter.currentScope();const row=(await listRecords()).find(r=>r.localId===localId);account();adapter.ensureActive(start);if(!row)throw Error('Rekord już nie jest dostępny.');return adapter.getRecordPayload(row.id);}
+ function getLocalSnapshot(){readable();return adapter.getLocalSnapshot();}
+ function getPrivateBackup(){readable();return adapter.getPrivateBackup();}
+ function getSnapshotRecord(){account();return {localId:snapshotLocalId,kind:'snapshot',payload:getLocalSnapshot()};}
+ function previewImport(snapshot,opts){account();return adapter.previewImport(snapshot,opts);}
+ function makeImportBackup(plan){account();const backup=adapter.backupForImport(plan);return {...backup,snapshot:backup.data};}
+ function applyImport(snapshot,{mode,plan,backup,confirmed=false,backupConfirmed=false}={}){account();return adapter.applyImportedSnapshot(snapshot,{mode,planId:plan?.planId,backupId:backup?.backupId,confirmed,backupConfirmed,expectedScope:plan?.scope});}
+ const bridge=Object.freeze({snapshotLocalId,enterAccount,exitAccount,isAccountScope,setPrivateUiLocked,listRecords,getRecordPayload,getLocalSnapshot,getPrivateBackup,getSnapshotRecord,describeSnapshot:describeBikeSnapshot,previewImport,makeImportBackup,applyImport});
+ return {adapter,bridge};
+}
+
+let data=empty(), bid="",tab="current",query="",showAll=false,workspaceMode="compact",privateUiLocked=false;
+// Only presentation choices may persist; private bike data remain memory-only.
+const UI_MODE_KEY="moje-rowery.ui.mode.v1",TUTORIAL_KEY="moje-rowery.ui.tutorial.v1";
+function readUI(key){try{return globalThis.localStorage?.getItem(key)??null}catch{return null}}
+function writeUI(key,value){try{globalThis.localStorage?.setItem(key,value)}catch{}}
+workspaceMode=readUI(UI_MODE_KEY)==="full"?"full":"compact";
+const WORKSPACE_SECTIONS=[
+ ["current","Części roweru"],["purchases","Zakupy do weryfikacji"],["service","Przeglądy i serwis"],["rides","Aktywności"],["search","Dobór części"],["factory","Fabryczne"],["import","Wczytaj specyfikację"],["spares","Zapas"],["workshop","Warsztat i eksploatacja"],["docs","Dokumenty"],["history","Historia"],["ai","Moje AI"],["group","Grupy"]
+];
+const FILTER_TABS=new Set(["current","factory","purchases","workshop","spares","history","docs"]);
+function syncWorkspace(){
+ const compact=workspaceMode==="compact",componentView=["current","factory"].includes(tab);
+ if(document.body?.dataset)document.body.dataset.mode=workspaceMode;
+ $("mode-compact").setAttribute("aria-pressed",String(compact));
+ $("mode-full").setAttribute("aria-pressed",String(!compact));
+ $("compact-nav").hidden=!compact;
+ $("full-tabs").hidden=compact;
+ $("module-select").value=tab;
+ $("component-tools").hidden=compact&&!componentView;
+ $("search-tools").hidden=compact&&!FILTER_TABS.has(tab);
+ $("section-tools").hidden=compact&&!componentView&&!FILTER_TABS.has(tab);
+ $("show-all").textContent=compact?(showAll?"Pokaż zapisane pozycje":"Pokaż też puste pozycje"):(showAll?"Pokaż dopasowane kategorie":"Pokaż wszystkie kategorie");
+ const more=$("bike-more");if(more)more.open=!compact;
+}
+function setMode(mode){
+ if(mode!== "compact"&&mode!=="full"||mode===workspaceMode)return;
+ workspaceMode=mode;writeUI(UI_MODE_KEY,mode);syncWorkspace();
+ // Keep draft text, file previews and ongoing forms in non-component sections.
+ // Rebuild only the parts cards when their presentation actually changes.
+ if(["current","factory"].includes(tab))render();
+ else {const b=active();renderIdentity(b,b?currentBySlot(b):new Map())}
+}
+function selectModule(next){
+ if(!WORKSPACE_SECTIONS.some(([id])=>id===next))return;
+ tab=next;query="";$("filter").value="";render();
+}
+function collapsed(label,...nodes){
+ const d=el("details","","card-detail");d.append(el("summary",label),...nodes);return d;
+}
+function openTutorial(first=false){
+ const dialog=$("tutorial-modal");
+ if(!dialog||dialog.open)return;
+ $("tutorial-title").textContent=first?"Witaj w Moje rowery!":"Samouczek wideo";
+ $("tutorial-cover").hidden=false;
+ $("tutorial-video").hidden=true;
+ $("tutorial-status").textContent="Film zostanie pobrany dopiero po wybraniu odtwarzania.";
+ try{dialog.showModal()}catch{return}
+ // Mark the visit, not video completion, so skipping never interrupts again.
+ writeUI(TUTORIAL_KEY,"seen");
+}
+function closeTutorial(){
+ const video=$("tutorial-video");if(video){try{video.pause?.();video.removeAttribute?.("src");video.load?.()}catch{}video.hidden=true}
+ $("tutorial-cover").hidden=false;
+}
+function playTutorial(){
+ const video=$("tutorial-video");
+ if(!$("tutorial-modal").open)return;
+ $("tutorial-cover").hidden=true;video.hidden=false;
+ $("tutorial-status").textContent="Możesz zatrzymać lub przewinąć film.";
+ video.src="./tutorial.mp4";
+ try{const playing=video.play?.();playing?.catch(()=>{if(!$("tutorial-modal").open)return;$("tutorial-status").textContent="Naciśnij przycisk odtwarzania w odtwarzaczu. Jeśli film jest niedostępny, otwórz instrukcję PDF."})}catch{$("tutorial-status").textContent="Film jest niedostępny. Otwórz instrukcję PDF."}
+}
+function initTutorial(){
+ $("tutorial-play").onclick=playTutorial;
+ $("tutorial-close").onclick=()=>{$("tutorial-modal").close();closeTutorial()};
+ $("tutorial-modal").addEventListener?.("close",closeTutorial);
+ $("tutorial-modal").addEventListener?.("cancel",closeTutorial);
+ $("tutorial-video").onerror=()=>{if(!$("tutorial-modal").open)return;$("tutorial-status").textContent="Nie udało się odtworzyć filmu. Sprawdź połączenie lub wybierz instrukcję PDF.";$("tutorial-cover").hidden=false;$("tutorial-video").hidden=true;};
+ if(readUI(TUTORIAL_KEY)!=="seen")openTutorial(true);
+}
 // No automatic persistence: this is a memory-only guest session.
 const BACKUP_LIMIT=16*1024*1024;
 let dirty=false,viewEpoch=0,dialogEpoch=0,backupRead=0,activeRecognition=null;
@@ -372,6 +719,24 @@ function stopRecognition(){
 }
 function validDialog(epoch){return $("modal").open&&epoch===dialogEpoch}
 function validView(epoch){return epoch===viewEpoch}
+
+const {adapter:bikeAccounts,bridge:bikeAccountBridge}=createBikeAccountBridge({read:()=>data,write:(next,meta)=>{
+ backupBlob(next);data=next;bid=data.bikes[0]?.id||"";
+ if(meta.reason==="scope"){tab="current";query="";showAll=false;$("filter").value="";}
+ setDirty(Boolean(data.bikes.length||data.purchases.length||data.groups.length),meta.reason==="scope"?"Oddzielna sesja. Zabezpiecz zmiany przed zamknięciem.":"Wczytano sprawdzoną kopię; zapisz zmiany.");
+ status(meta.detached?"Dane wylogowanego konta odseparowano w tej karcie. Aby odzyskać niezapisany szkic przed zamknięciem karty, wróć na to samo konto.":meta.restoredDetached?"Przywrócono niezapisany szkic wyłącznie tego zweryfikowanego konta.":meta.reason==="scope"?"Załadowano oddzielną sesję; dane nie zostały automatycznie połączone.":"Wczytano sprawdzoną kopię do pamięci bieżącej sesji.");
+ render();
+},closeEntry:clearPrivateDrafts,lockUi:locked=>{
+ privateUiLocked=locked;const box=$("private-ui");box.hidden=locked;box.inert=locked;
+ const modal=$("modal");modal.hidden=locked;modal.inert=locked;
+ if(locked)clearPrivateDrafts();else render();
+}});
+function clearPrivateDrafts(){
+ viewEpoch++;dialogEpoch++;backupRead++;stopRecognition();
+ const modal=$("modal");if(modal.open)modal.close();$("fields").replaceChildren();$("form").onsubmit=null;$("file").value="";
+ $("error").textContent="";$("modalTitle").textContent="";$("status").textContent="";
+}
+function deferInScope(fn){const captured=bikeAccounts.currentScope();queueMicrotask(()=>{try{bikeAccounts.ensureActive(captured);if(!privateUiLocked)fn()}catch{}});}
 
 const $=id=>document.getElementById(id);
 const el=(tag,txt="",cls="")=>{const x=document.createElement(tag);if(txt)x.textContent=txt;if(cls)x.className=cls;return x};
@@ -393,6 +758,7 @@ function backupBlob(o){
  return blob;
 }
 function apply(r,msg="Zapisano w bieżącej sesji."){
+ if(privateUiLocked)throw Error("Kartoteka zablokowana do czasu weryfikacji konta.");
  backupBlob(r.data);
  data=r.data;setDirty(true);status(msg);render();return r.id;
 }
@@ -402,6 +768,7 @@ function render(){
  viewEpoch++;
  stopRecognition();
  const b=active(),componentView=["current","factory"].includes(tab);
+ syncWorkspace();
  $("filter").disabled=!["current","factory","purchases","workshop","spares","history","docs"].includes(tab);
  $("show-all").disabled=!componentView;
  const select=$("bike");
@@ -411,7 +778,7 @@ function render(){
  select.value=bid;
  $("edit-bike").disabled=!b;$("custom-slot").disabled=!b;
  $("show-all").setAttribute("aria-pressed",String(showAll));
- $("show-all").textContent=showAll?"Pokaż dopasowane kategorie":"Pokaż wszystkie kategorie";
+
  const latest=b?currentBySlot(b):new Map();
  renderIdentity(b,latest);
  for(const t of document.querySelectorAll("[data-tab]"))t.setAttribute("aria-pressed",String(t.dataset.tab===tab));
@@ -446,12 +813,14 @@ function renderIdentity(b,latest){
  const top=el("div","","row");
  top.append(el("h2",b.name),el("span","Dane prywatne","tag"));
  identity.append(top,el("p",[b.brand,b.model,b.year,b.frameSize&&"rozm. "+b.frameSize,b.color,DRIVES.find(x=>x[0]===b.drive)?.[1],BIKE_TYPES.find(x=>x[0]===b.kind)?.[1]].filter(Boolean).join(" · ")||"Uzupełnij model i rocznik."));
+ const identityDetail=workspaceMode==="compact"?el("details","","identity-details"):identity;
+ if(workspaceMode==="compact")identityDetail.append(el("summary","Dane roweru, geometria i źródła"));
  if(b.serial){
-  const d=el("details");d.append(el("summary","Pokaż numer seryjny (prywatny)"),el("p",b.serial));identity.append(d);
+  const d=el("details");d.append(el("summary","Pokaż numer seryjny (prywatny)"),el("p",b.serial));identityDetail.append(d);
  }
- if(b.catalogSku)identity.append(el("small","Kod katalogowy (wg źródła): "+b.catalogSku));
+ if(b.catalogSku)identityDetail.append(el("small","Kod katalogowy (wg źródła): "+b.catalogSku));
  if(b.customFields.length){
-  const d=el("details");d.append(el("summary","Parametry własne / geometria"),el("p",attrText(geometryLabels(b.customFields)),"details"));identity.append(d);
+  const d=el("details");d.append(el("summary","Parametry własne / geometria"),el("p",attrText(geometryLabels(b.customFields)),"details"));identityDetail.append(d);
  }
  const doc=el("details");
  doc.append(el("summary","Dokumenty i źródła ("+b.documents.length+")"));
@@ -463,7 +832,8 @@ function renderIdentity(b,latest){
   {id:"ref",title:"Prywatne odniesienie / nazwa pliku"},
   {id:"note",title:"Uwagi",type:"textarea"}
  ],v=>apply(addDocument(data,b.id,v)))));
- identity.append(doc,button("Identyfikacja i katalog producenta",()=>identifySearch(b)));
+ identityDetail.append(doc,button("Identyfikacja i katalog producenta",()=>identifySearch(b)));
+ if(workspaceMode==="compact")identity.append(identityDetail);
  const counts=el("div","","summary"),usage=usedQuantities(data);
  counts.append(
   el("span","Zamontowane: "+bikeSlots(b,true).filter(([sid])=>latest.get(sid)?.type==="install").length),
@@ -484,12 +854,14 @@ function renderFactoryRow(b,sid,f,referenced,defaultView=false){
  const row=el("div");
  row.append(el("p",label(f.part)));
  if(!defaultView)row.append(el("span",f.state==="confirmed"?"Fabryczne potwierdzone":"Fabryczna – z katalogu",f.state==="confirmed"?"tag":"tag pending"));
- appendPartFacts(row,f.part);
- appendPartSource(row,f.part);
+ const details=workspaceMode==="compact"?el("div"):row;
+ appendPartFacts(details,f.part);
+ appendPartSource(details,f.part);
+ if(workspaceMode==="compact")row.append(collapsed("Parametry i źródło",details));
  const actions=el("div","","actions");
  if(f.state==="candidate")actions.append(button(defaultView?"Potwierdź / popraw część":"Potwierdź wariant (opcjonalnie)",()=>factoryConfirm(sid,f)));
  else if(!defaultView)actions.append(button("Potwierdź, że nadal zamontowany",()=>installForm(sid,{factoryId:f.id})));
- if(!referenced.has(f.id))actions.append(button("Usuń pozycję fabryczną",()=>factoryDeleteForm(b,sid,f)));
+ if(!referenced.has(f.id)){const remove=button("Usuń pozycję fabryczną",()=>factoryDeleteForm(b,sid,f));if(workspaceMode==="compact")actions.append(collapsed("Więcej",remove));else actions.append(remove);}
  if(actions.children.length)row.append(actions);
  return row;
 }
@@ -498,14 +870,15 @@ function renderComponentCards(b,latest){
  for(const f of b.factory){
   const rows=bySlot.get(f.slot)||[];rows.push(f);bySlot.set(f.slot,rows);
  }
- for(const [sid,title] of bikeSlots(b,showAll)){
+ for(const [sid,title] of bikeSlots(b,showAll||(workspaceMode==="compact"&&!!query))){
   const opts=bySlot.get(sid)||[],h=latest.get(sid);
+  if(workspaceMode==="compact"&&!showAll&&!query&&!opts.length&&!h)continue;
   const hay=[title,h?.part&&label(h.part),...opts.map(x=>label(x.part))].join(" ").toLowerCase();
   if(query&&!hay.includes(query))continue;
   const card=el("article","","card");card.append(el("h3",title));
   if(tab==="factory"&&opts.length>1)card.append(el("p","Katalog zawiera "+opts.length+" możliwe warianty. Nie oznacza to, że wszystkie pasują do tego egzemplarza; sprawdź opis i źródło.","muted"));
   const explanation=PARAMETER_HELP[sid];
-  if(explanation){
+  if(explanation&&workspaceMode==="full"){
    const help=el("details");help.append(el("summary","Co oznaczają parametry?"),el("p",explanation,"muted"));card.append(help);
   }
   if(tab==="factory"){
@@ -514,31 +887,38 @@ function renderComponentCards(b,latest){
    card.append(button("＋ Dodaj wariant",()=>factoryForm(sid)));
   }else if(h?.type==="install"){
    card.append(el("span","Zamontowany – potwierdzony","tag"),el("p",label(h.part)));
-   appendPartFacts(card,h.part);
-   card.append(el("small",h.on?"Data montażu: "+h.on:"Data montażu nieustalona"));
-   appendPartSource(card,h.part);
-   if(h.note)card.append(el("p",h.note,"muted details"));
+   const info=workspaceMode==="compact"?el("div"):card;
+   appendPartFacts(info,h.part);
+   info.append(el("small",h.on?"Data montażu: "+h.on:"Data montażu nieustalona"));
+   appendPartSource(info,h.part);
+   if(h.note)info.append(el("p",h.note,"muted details"));
+   if(workspaceMode==="compact")card.append(collapsed("Parametry, data i źródło",info));
    const actions=el("div","","actions");
-   actions.append(button("Wymień część",()=>installForm(sid)),button("Zdemontuj",()=>removeForm(sid)),button("Specyfikacja do skopiowania",()=>shareForm(h.part)));
+   actions.append(button("Wymień część",()=>installForm(sid)));
+   const secondary=[button("Zdemontuj",()=>removeForm(sid)),button("Specyfikacja do skopiowania",()=>shareForm(b.id,h.id))];
+   if(workspaceMode==="compact")actions.append(collapsed("Więcej",...secondary));else actions.append(...secondary);
    card.append(actions);
   }else{
    const defaults=factoryBaselineFrom(h,opts);
    if(defaults.length){
     card.append(el("span",defaults.length>1?"Fabryczne – dostępne warianty":"Fabryczna – przyjęta domyślnie","tag pending"));
     for(const f of defaults)card.append(renderFactoryRow(b,sid,f,referenced,true));
-    card.append(el("p",defaults.length>1?"Kilka wariantów katalogowych – nie wybrano jednego automatycznie.":"Zapisana na podstawie specyfikacji, bez potwierdzenia fizycznego montażu.","muted"),
-     button("Wymień / wpisz rzeczywistą część",()=>installForm(sid),"primary"));
+    if(workspaceMode==="full"||defaults.length>1)card.append(el("p",defaults.length>1?"Kilka wariantów katalogowych – nie wybrano jednego automatycznie.":"Zapisana na podstawie specyfikacji, bez potwierdzenia fizycznego montażu.","muted"));
+    card.append(button("Wymień / wpisz rzeczywistą część",()=>installForm(sid),"primary"));
    }else card.append(el("span",h?.type==="remove"?"Zdemontowana":"Nieustalona","tag unknown"),button("Potwierdź montaż",()=>installForm(sid),"primary"));
   }
-  if(tab!=="factory"&&opts.length&&h)card.append(el("small","Fabryczne: "+opts.map(f=>label(f.part)).join(" / ")));
+  if(tab!=="factory"&&opts.length&&h){const details=el("small","Fabryczne: "+opts.map(f=>label(f.part)).join(" / "));card.append(workspaceMode==="compact"?collapsed("Wariant fabryczny",details):details);}
+  if(explanation&&workspaceMode==="compact")card.append(collapsed("Co oznaczają parametry?",el("p",explanation,"muted")));
   grid.append(card);
  }
+ if(!grid.children.length)grid.append(el("p",workspaceMode==="compact"&&!showAll&&!query?"Nie zapisano jeszcze części. Wybierz Pokaż też puste pozycje, aby dodać część, lub Wczytaj specyfikację.":"Nie ma pasujących pozycji.","muted"));
+ if(workspaceMode==="compact"&&tab==="current"&&b.factory.length)$("view").append(el("p","Fabryczna – źródło katalogowe, nie potwierdzenie montażu.","muted"));
  $("view").append(grid);
 }
 function sourceLabel(s){return (types.find(x=>x[0]===s.kind)?.[1]||"Nieustalone")+(s.ref?" · "+s.ref:"")}
 function renderPurchases(workshop=false){const usage=usedQuantities(data);const top=el("div","","panel");top.append(el("h2",workshop?"Warsztat i eksploatacja":"Zakup ≠ montaż"),el("p",workshop?"Narzędzia, materiały serwisowe i akcesoria niemontowane. Zachowaj źródło zakupu, by odnaleźć identyczny produkt.":"Pozycje oczekują na potwierdzenie, czy zostały odebrane i gdzie zamontowane. Nie wpływają automatycznie na rower."),button("＋ Dodaj zakup",()=>purchaseForm(false,workshop),"primary"));$("view").append(top);const grid=el("div","","grid");for(const p of data.purchases.filter(p=>isWorkshop(p)===workshop)){if(query&&!([name(p.slot),label(p.part),p.merchant].join(" ").toLowerCase().includes(query)))continue;const c=el("article","","card");const used=usage.get(p.id)||0;c.append(el("h3",label(p.part)),el("span",pStates.find(x=>x[0]===p.state)[1],"tag pending"),el("p",name(p.slot)+" · ilość "+p.qty+" · przypisano "+used),el("small",[p.merchant,p.orderedOn,p.orderRef].filter(Boolean).join(" · ")));if(p.part.spec)c.append(el("p",p.part.spec,"muted"));if(p.reviewNote)c.append(el("p",p.reviewNote,"muted"));if(p.part.source.note)c.append(el("p","Uwagi o źródle: "+p.part.source.note,"muted details"));c.append(el("small","Decyzja: "+dispositions.find(x=>x[0]===p.disposition)?.[1]));const a=el("div","","actions");a.append(button("Zmień status / decyzję",()=>form("Status zakupu",[{id:"state",title:"Status",options:pStates,value:p.state},{id:"disposition",title:"Decyzja",options:dispositions,value:p.disposition},{id:"reviewNote",title:"Uwagi",type:"textarea",value:p.reviewNote}],v=>apply(reviewPurchase(data,p.id,v)))));if(p.state==="received"&&used<p.qty&&active()&&["unreviewed","spare"].includes(p.disposition))a.append(button("Potwierdź montaż na wybranym rowerze",()=>choosePlacement(p),"primary"));c.append(a);grid.append(c)}if(!grid.children.length)grid.append(el("p","Nie ma pasujących zakupów.","muted"));$("view").append(grid)}
 function renderHistory(b){const latest=currentBySlot(b);const spareKeys=new Set(data.purchases.map(p=>p.sourceKey));const panel=el("div","","panel");panel.append(el("h2","Historia: "+b.name));for(const h of [...b.history].reverse()){if(query&&!([name(h.slot),h.part&&label(h.part)].join(" ").toLowerCase().includes(query)))continue;const r=el("div","","history");r.append(el("h3",name(h.slot)+" · "+(h.type==="install"?label(h.part):"Demontaż")),el("p",h.on?"Data czynności: "+h.on:"Data czynności nieustalona","muted"),el("small","Zapis: "+new Date(h.recordedAt).toLocaleString("pl-PL")));if(h.note)r.append(el("p",h.note,"details"));if(h.type==="install"&&latest.get(h.slot)?.id!==h.id&&!spareKeys.has("spare-from:"+h.id))r.append(button("Potwierdź, że część jest dostępna w zapasie",()=>form("Przenieś do zapasu – "+label(h.part),[{info:"Użyj tylko jeśli fizycznie masz sprawną część do ponownego użycia. Nie zmieniamy obecnej specyfikacji."}],()=>apply(addSpareFromHistory(data,b.id,h.id)),{submit:"Dodaj do zapasu"})));if(latest.get(h.slot)?.id===h.id)r.append(button("Cofnij ten ostatni zapis",()=>form("Cofnięcie ostatniego zapisu – "+name(h.slot),[{id:"confirm",title:"Aby potwierdzić, wpisz COFNIJ",required:true}],v=>{if(v.confirm!=="COFNIJ")throw new Error("Wpisz COFNIJ");apply(rewindLast(data,b.id,h.slot,h.id),"Cofnięto tylko wskazany ostatni zapis.")}),"danger"));panel.append(r)}if(!b.history.length)panel.append(el("p","Brak zapisów montażu. Potwierdź pierwszą część.","muted"));$("view").append(panel)}
-function form(title,fields,save,{submit="Zapisz w sesji"}={}){dialogEpoch++;const d=$("modal");$("submit").disabled=false;$("modalTitle").textContent=title;$("fields").replaceChildren();$("error").textContent="";$("submit").textContent=submit;for(const f of fields){const wrap=el("div");if(f.info){wrap.append(el("p",f.info,"muted"));$("fields").append(wrap);continue}const l=el("label",f.title);l.htmlFor="field-"+f.id;let input;if(f.options){input=el("select");for(const [val,txt] of f.options)input.append(new Option(txt,val))}else if(f.type==="textarea")input=el("textarea");else{input=el("input");input.type=f.type||"text";if(f.type==="number"){input.min="1";input.max="1000"}input.maxLength=f.max||600;if(f.suggestions){const dl=el("datalist");dl.id="suggest-"+f.id;for(const opt of f.suggestions)dl.append(new Option(opt,opt));input.setAttribute("list",dl.id);wrap.append(dl)}}input.id="field-"+f.id;input.name=f.id;input.required=!!f.required;input.value=f.value??"";if(f.readOnly)input.readOnly=true;wrap.append(l,input);$("fields").append(wrap)}$("form").onsubmit=e=>{e.preventDefault();if($("submit").disabled)return;try{save(Object.fromEntries(new FormData(e.target)));d.close()}catch(err){$("error").textContent=err.message}};if(d.open)d.close();d.showModal()}
+function form(title,fields,save,{submit="Zapisz w sesji"}={}){if(privateUiLocked)return;const captured=bikeAccounts.currentScope();dialogEpoch++;const d=$("modal");$("submit").disabled=false;$("modalTitle").textContent=title;$("fields").replaceChildren();$("error").textContent="";$("submit").textContent=submit;for(const f of fields){const wrap=el("div");if(f.info){wrap.append(el("p",f.info,"muted"));$("fields").append(wrap);continue}const l=el("label",f.title);l.htmlFor="field-"+f.id;let input;if(f.options){input=el("select");for(const [val,txt] of f.options)input.append(new Option(txt,val))}else if(f.type==="textarea")input=el("textarea");else{input=el("input");input.type=f.type||"text";if(f.type==="number"){input.min="1";input.max="1000"}input.maxLength=f.max||600;if(f.suggestions){const dl=el("datalist");dl.id="suggest-"+f.id;for(const opt of f.suggestions)dl.append(new Option(opt,opt));input.setAttribute("list",dl.id);wrap.append(dl)}}input.id="field-"+f.id;input.name=f.id;input.required=!!f.required;input.value=f.value??"";if(f.readOnly)input.readOnly=true;wrap.append(l,input);$("fields").append(wrap)}$("form").onsubmit=e=>{e.preventDefault();if($("submit").disabled)return;try{if(privateUiLocked)throw Error("Kartoteka zablokowana.");bikeAccounts.ensureActive(captured);save(Object.fromEntries(new FormData(e.target)));d.close()}catch(err){$("error").textContent=err.message}};if(d.open)d.close();d.showModal()}
 const pf=(p={},sid="")=>[{id:"maker",title:"Producent (wybierz podpowiedź lub wpisz własny)",value:p.maker,suggestions:makers(sid)},{id:"model",title:"Model",value:p.model},{id:"code",title:"Numer katalogowy",value:p.code},{id:"spec",title:"Krótka specyfikacja / wymiary z jednostkami",type:"textarea",value:p.spec},{id:"parameters",title:"Dodatkowe parametry, każdy w osobnym wierszu: nazwa | wartość | jednostka",type:"textarea",value:attrText(p.parameters)},{id:"kind",title:"Rodzaj źródła",options:types,value:p.source?.kind||"unknown"},{id:"ref",title:"Źródło (prywatny tytuł, nazwa dokumentu lub odniesienie)",value:p.source?.ref},{id:"sourceNote",title:"Uwagi do źródła – prywatne",type:"textarea",value:p.source?.note}];
 const toPart=v=>({maker:v.maker,model:v.model,code:v.code,spec:v.spec,parameters:attrs(v.parameters),source:{kind:v.kind,ref:v.ref,note:v.sourceNote}});
 function bikeForm(edit=false){const b=edit?active():{};form(edit?"Edytuj wybrany rower":"Nowy rower",[{id:"name",title:"Twoja nazwa roweru",required:true,value:b.name},{id:"drive",title:"Elektryczny czy tradycyjny?",options:DRIVES,value:b.drive??"unknown"},{id:"kind",title:"Typ roweru",options:BIKE_TYPES,value:b.kind??"unknown"},{id:"brand",title:"Marka (możesz wpisać własną)",suggestions:bikeBrands,value:b.brand},{id:"model",title:"Model / wariant",value:b.model},{id:"year",title:"Rocznik (jeżeli potwierdzony)",value:b.year},{id:"frameSize",title:"Rozmiar ramy",value:b.frameSize},{id:"color",title:"Kolor",value:b.color},{id:"catalogSku",title:"Kod katalogowy / SKU (tylko ze źródłem)",value:b.catalogSku},{id:"customFields",title:"Własne parametry / geometria: nazwa | wartość | jednostka",type:"textarea",value:attrText(geometryLabels(b.customFields))},{id:"serial",title:"Numer ramy (prywatny, opcjonalny)",value:b.serial},{id:"notes",title:"Uwagi prywatne",type:"textarea",value:b.notes}],v=>{const values={...v,customFields:attrs(v.customFields)};const r=edit?editBike(data,b.id,values):addBike(data,values);backupBlob(r.data);bid=r.id;apply(r)})}
@@ -559,11 +939,27 @@ function factoryConfirm(sid,f){
 }
 
 function purchaseForm(spare=false,workshop=false){form(workshop?"Zakup wyposażenia warsztatowego":"Zakup części",[{id:"slot",title:"Pozycja",options:active()?bikeSlots(active(),true):SLOTS,value:"other"},...pf({source:{kind:"order"}}),{id:"qty",title:"Liczba sztuk",type:"number",value:1,required:true},{id:"state",title:"Stan zakupu",options:pStates,value:spare?"received":"unknown"},{id:"disposition",title:"Decyzja (opcjonalna)",options:dispositions,value:spare?"spare":workshop?"tool":"unreviewed"},{id:"reviewNote",title:"Uwagi / reklamacja / przeznaczenie",type:"textarea"},{id:"merchant",title:"Sklep (prywatnie)"},{id:"orderedOn",title:"Data zamówienia",type:"date"},{id:"orderRef",title:"Numer zamówienia (prywatnie)"},{id:"sourceKey",title:"Identyfikator pozycji źródłowej (opcjonalny, do deduplikacji)"}],v=>apply(addPurchase(data,{...v,part:toPart(v),qty:Number(v.qty)})))}
-function choosePlacement(p){const b=active();form("Wybierz pozycję roweru: "+b.name,[{info:"Zakup: "+label(p.part)+". Najpierw wskaż właściwe miejsce; nie zakładamy strony ani kompatybilności."},{id:"slot",title:"Pozycja",options:bikeSlots(b,true),value:p.slot}],v=>queueMicrotask(()=>installForm(v.slot,{purchaseId:p.id})),{submit:"Dalej"})}
-function installForm(sid,pre={}){const b=active();if(!b)return;const p=data.purchases.find(x=>x.id===pre.purchaseId),f=b.factory.find(x=>x.id===pre.factoryId);if(!p&&!f){const options=[["manual","Wpiszę oznaczenie części"],...b.factory.filter(x=>x.slot===sid).map(x=>["f:"+x.id,"Fabryczna: "+label(x.part)+(x.state==="candidate"?" (z katalogu)":"")]),...data.purchases.filter(x=>x.state==="received"&&x.slot===sid&&usedQty(data,x.id)<x.qty&&["unreviewed","spare"].includes(x.disposition)).map(x=>["p:"+x.id,"Zakup: "+label(x.part)])];return form("Źródło montażu · "+b.name+" / "+name(sid),[{id:"choice",title:"Wybierz część",options,value:"manual"}],v=>{queueMicrotask(()=>v.choice==="manual"?manualInstall(sid):installForm(sid,v.choice.startsWith("p:")?{purchaseId:v.choice.slice(2)}:{factoryId:v.choice.slice(2)}))},{submit:"Dalej"})}if(f?.state==="candidate")return manualInstall(sid,{...f.part,source:{kind:"owner",ref:"",note:"Podpowiedź z katalogu: "+label(f.part)}});const part=p?.part||f.part;form("Potwierdź montaż · "+b.name+" / "+name(sid),[{info:"Nowa część: "+label(part)+". Aktualna część pozostanie w historii. Dane pochodzą z wybranego źródła. Sprawdź dopasowanie do konkretnego roweru; ten zapis nie rozstrzyga kompatybilności."},...pf(part,sid).filter(x=>!["kind","ref","sourceNote"].includes(x.id)).map(x=>({...x,readOnly:true})),{id:"on",title:"Rzeczywista data montażu (opcjonalnie)",type:"date"},{id:"note",title:"Uwagi prywatne",type:"textarea"}],v=>apply(install(data,b.id,sid,{...pre,...v,part})),{submit:"Potwierdź montaż"})}
+function choosePlacement(p){const b=active();form("Wybierz pozycję roweru: "+b.name,[{info:"Zakup: "+label(p.part)+". Najpierw wskaż właściwe miejsce; nie zakładamy strony ani kompatybilności."},{id:"slot",title:"Pozycja",options:bikeSlots(b,true),value:p.slot}],v=>deferInScope(()=>installForm(v.slot,{purchaseId:p.id})),{submit:"Dalej"})}
+function installForm(sid,pre={}){const b=active();if(!b)return;const p=data.purchases.find(x=>x.id===pre.purchaseId),f=b.factory.find(x=>x.id===pre.factoryId);if(!p&&!f){const options=[["manual","Wpiszę oznaczenie części"],...b.factory.filter(x=>x.slot===sid).map(x=>["f:"+x.id,"Fabryczna: "+label(x.part)+(x.state==="candidate"?" (z katalogu)":"")]),...data.purchases.filter(x=>x.state==="received"&&x.slot===sid&&usedQty(data,x.id)<x.qty&&["unreviewed","spare"].includes(x.disposition)).map(x=>["p:"+x.id,"Zakup: "+label(x.part)])];return form("Źródło montażu · "+b.name+" / "+name(sid),[{id:"choice",title:"Wybierz część",options,value:"manual"}],v=>{deferInScope(()=>v.choice==="manual"?manualInstall(sid):installForm(sid,v.choice.startsWith("p:")?{purchaseId:v.choice.slice(2)}:{factoryId:v.choice.slice(2)}))},{submit:"Dalej"})}if(f?.state==="candidate")return manualInstall(sid,{...f.part,source:{kind:"owner",ref:"",note:"Podpowiedź z katalogu: "+label(f.part)}});const part=p?.part||f.part;form("Potwierdź montaż · "+b.name+" / "+name(sid),[{info:"Nowa część: "+label(part)+". Aktualna część pozostanie w historii. Dane pochodzą z wybranego źródła. Sprawdź dopasowanie do konkretnego roweru; ten zapis nie rozstrzyga kompatybilności."},...pf(part,sid).filter(x=>!["kind","ref","sourceNote"].includes(x.id)).map(x=>({...x,readOnly:true})),{id:"on",title:"Rzeczywista data montażu (opcjonalnie)",type:"date"},{id:"note",title:"Uwagi prywatne",type:"textarea"}],v=>apply(install(data,b.id,sid,{...pre,...v,part})),{submit:"Potwierdź montaż"})}
 function manualInstall(sid,suggested={source:{kind:"owner"}}){const b=active();form("Zamontowana część · "+b.name+" / "+name(sid),[{info:"Poprzedni zapis zostanie zachowany. Sprawdź rzeczywiste oznaczenie na części; nie jest to rekomendacja kompatybilności."},...pf(suggested,sid),{id:"on",title:"Data montażu (jeżeli znana)",type:"date"},{id:"note",title:"Uwagi do wymiany – prywatne",type:"textarea"}],v=>apply(install(data,b.id,sid,{part:toPart(v),on:v.on,note:v.note})),{submit:"Potwierdź montaż"})}
 function removeForm(sid){const b=active();form("Demontaż · "+b.name+" / "+name(sid),[{info:"Tylko ta pozycja zostanie oznaczona jako zdemontowana. Historia zostaje."},{id:"on",title:"Data demontażu (opcjonalna)",type:"date"},{id:"note",title:"Uwagi",type:"textarea"}],v=>apply(remove(data,b.id,sid,v)),{submit:"Potwierdź demontaż"})}
-function shareForm(part){const safe=publicPart(part);form("Specyfikacja do skopiowania",[{info:"Przejrzyj treść. Dane źródłowe, serwisowe, zakupowe i numer ramy nie są automatycznie dołączane. Pole opisu może zawierać dane wpisane ręcznie."},{id:"copy",title:"Tekst do ręcznego skopiowania",type:"textarea",value:[safe.maker,safe.model,safe.code,safe.spec,attrText(safe.parameters)].filter(Boolean).join("\n"),readOnly:true}],()=>status("Zamknięto podgląd; niczego nie wysłano."),{submit:"Zamknij"});const share=button("Udostępnij (np. WhatsApp)",()=>shareText($("field-copy").value));$("fields").append(share)}
+function technicalFieldChooser(r,after){
+ const captured=bikeAccounts.currentScope();
+ form('Wybierz pola techniczne',[{info:'Nic nie jest zaznaczone domyślnie. Numer ramy, dokumentacja, źródła, ceny, koszty serwisu i osobiste uwagi nie są dostępne do wyboru. Przejrzyj również treść pól wpisanych ręcznie.'}],()=>{
+  const selected=Array.from($("fields").querySelectorAll('input[data-share-field]:checked')).map(x=>x.value);
+  const payload=bikeAccounts.selectShare({kind:r.kind,id:r.id,fields:selected,visibility:'private'});
+  deferInScope(()=>after(payload));
+ },{submit:'Pokaż podgląd'});
+ for(const field of r.fields){const check=el('input');check.type='checkbox';check.id='share-field-'+field;check.value=field;check.dataset.shareField='';check.style.cssText='width:24px;min-height:24px';const l=el('label',({brand:'Marka',model:'Model',maker:'Producent',year:'Rocznik',frameSize:'Rozmiar ramy',color:'Kolor',kind:'Typ',drive:'Napęd',catalogSku:'Kod katalogowy',code:'Numer katalogowy',spec:'Opis techniczny',parameters:'Parametry techniczne'})[field]||field);l.htmlFor=check.id;$("fields").append(check,l);}
+}
+function shareForm(bikeId,eventId){
+ const captured=bikeAccounts.currentScope(),record=bikeAccounts.listRecords().find(r=>r.id===`installed:${bikeId}:${eventId}`);
+ if(!record){status('Brak części do udostępnienia.');return;}
+ technicalFieldChooser(record,payload=>{
+  form("Specyfikacja do skopiowania",[{info:"Tylko wybrane przez Ciebie pola techniczne. Sprawdź treść przed ręcznym przekazaniem; niczego jeszcze nie wysłano."},{id:"copy",title:"Tekst do ręcznego skopiowania",type:"textarea",value:Object.values(payload.data).filter(Boolean).join("\n"),readOnly:true}],()=>status("Zamknięto podgląd; niczego nie wysłano."),{submit:"Zamknij"});
+  const share=button("Udostępnij (np. WhatsApp)",()=>{bikeAccounts.ensureActive(captured);shareText($("field-copy").value)});share.type='button';$("fields").append(share);
+ });
+}
 function demo(){if(data.bikes.length||data.purchases.length||data.groups.length){status("Przykład dostępny w pustej sesji; nie zastępuję obecnych danych.");return}let r=addBike(data,{name:"TEST – rower przykładowy",brand:"Fikcyjna marka",model:"Prototyp",year:""});const b=r.id;data=r.data;r=addFactory(data,b,{slot:"bottom-bracket",state:"candidate",part:{maker:"Przykład",model:"Wariant A",code:"TEST-A",spec:"Przykładowy suport; wymiar nieustalony",source:{kind:"catalogue",ref:"Fikcyjny katalog"}}});data=r.data;r=addPurchase(data,{slot:"bottom-bracket",qty:1,state:"received",part:{maker:"Przykład",model:"Wariant B",code:"TEST-B",spec:"Przykładowy zakup",source:{kind:"order",ref:"Fikcyjne zamówienie"}},sourceKey:"demo-one"});bid=b;apply(r,"Załadowano wyłącznie fikcyjne dane. Spróbuj potwierdzić montaż z zakupu.")}
 function download(o){
  const blob=backupBlob(o);
@@ -572,8 +968,26 @@ function download(o){
  try{a.click();setDirty(false,"Kopię JSON wygenerowano. Sprawdź, czy plik jest zapisany w Plikach.");}
  finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
 }
-$("bike").onchange=e=>{bid=e.target.value;render()};$("show-all").onclick=()=>{showAll=!showAll;render()};$("custom-slot").onclick=()=>{const b=active();if(!b)return;form("Własna pozycja – "+b.name,[{id:"title",title:"Nazwa elementu",required:true}],v=>apply(addCustomSlot(data,b.id,v.title)))};$("add-bike").onclick=()=>bikeForm();$("identify-bike").onclick=identifyBikeForm;$("edit-bike").onclick=()=>bikeForm(true);$("demo").onclick=demo;$("cancel").onclick=()=>$("modal").close();$("filter").oninput=e=>{query=e.target.value.toLowerCase().trim();render()};for(const t of document.querySelectorAll("[data-tab]"))t.onclick=()=>{tab=t.dataset.tab;query="";$("filter").value="";render()};
-$("export").onclick=()=>form("Zapis prywatnej kopii",[{info:"Plik zawiera wszystkie rowery, numery ram, historię, źródła i zakupy w tej sesji. Nie publikuj go."}],()=>download(data),{submit:"Pobierz JSON"});
+$("bike").onchange=e=>{bid=e.target.value;render()};$("show-all").onclick=()=>{showAll=!showAll;render()};$("custom-slot").onclick=()=>{const b=active();if(!b)return;form("Własna pozycja – "+b.name,[{id:"title",title:"Nazwa elementu",required:true}],v=>apply(addCustomSlot(data,b.id,v.title)))};$("add-bike").onclick=()=>bikeForm();$("identify-bike").onclick=identifyBikeForm;$("edit-bike").onclick=()=>bikeForm(true);$("demo").onclick=demo;$("cancel").onclick=()=>$("modal").close();$("filter").oninput=e=>{query=e.target.value.toLowerCase().trim();render()};for(const t of document.querySelectorAll("[data-tab]"))t.onclick=()=>selectModule(t.dataset.tab);
+for(const [id,title] of WORKSPACE_SECTIONS)$("module-select").append(new Option(title,id));
+$("module-select").onchange=e=>selectModule(e.target.value);$("mode-compact").onclick=()=>setMode("compact");$("mode-full").onclick=()=>setMode("full");
+function showLocalImportPreview(snapshot,mode){
+ try{
+  const plan=bikeAccounts.previewImport(snapshot,{mode});let backupId=null;
+  const formatCounts=c=>c.bikes+" rower(y), "+c.purchases+" zakup(y), "+c.groups+" grup(y)";
+  let confirmedBackup=null;
+  form(mode==='merge'?"Sprawdź połączenie kopii":"Sprawdź zastąpienie kartoteki",[{info:"Przed: "+formatCounts(plan.before)+". Kopia: "+formatCounts(plan.incoming)+". Po operacji: "+formatCounts(plan.after)+"."},{info:mode==='merge'?"Dodamy wyłącznie rekordy o nowych identyfikatorach. Identyczne rekordy nie będą powielone; różne dane pod tym samym identyfikatorem nie są automatycznie nadpisywane.":"Zastąpienie dotyczy WYŁĄCZNIE całej kartoteki w tej sesji. Zapisany wcześniej plik nie zostanie zmieniony. Najpierw zabezpiecz dane."}],()=>{
+   bikeAccounts.applyImportedSnapshot(snapshot,{mode,confirmed:true,backupConfirmed:!plan.needsBackup||!!confirmedBackup?.checked,planId:plan.planId,backupId,expectedScope:plan.scope});
+  },{submit:mode==='merge'?"Połącz sprawdzone kopie":"Zastąp tylko bieżącą sesję"});
+  if(plan.needsBackup){
+    const save=button("Zabezpiecz obecną kartotekę (JSON)",()=>{try{const backup=bikeAccounts.backupForImport(plan);download(backup.data);backupId=backup.backupId;confirmedBackup.disabled=false;confirmedBackup.checked=false;}catch(e){$("error").textContent=e.message}});save.type='button';
+    confirmedBackup=el('input');confirmedBackup.type='checkbox';confirmedBackup.id='import-backup-confirmed';confirmedBackup.style.cssText='width:24px;min-height:24px';confirmedBackup.disabled=true;
+    const label=el('label','Potwierdzam, że zapisałem odrębną kopię obecnej kartoteki w bezpiecznym miejscu.');label.htmlFor=confirmedBackup.id;$("fields").append(save,confirmedBackup,label);
+  }
+ }catch(err){status("Nie wczytano: "+err.message);}
+}
+
+$("export").onclick=()=>form("Zapis prywatnej kopii",[{info:"Plik zawiera wszystkie rowery, numery ram, historię, źródła i zakupy w tej sesji. Nie publikuj go."}],()=>download(bikeAccounts.getPrivateBackup()),{submit:"Pobierz JSON"});
 $("import").onclick=()=>{backupRead++;$("file").click()};
 $("file").onchange=async e=>{
  const file=e.target.files[0];e.target.value="";const request=++backupRead;if(!file)return;
@@ -582,19 +996,31 @@ $("file").onchange=async e=>{
   if(file.size>BACKUP_LIMIT)throw new Error("Maksymalny rozmiar kopii: 16 MiB");
   const next=validate(JSON.parse(await file.text()));backupBlob(next);
   if(request!==backupRead||revision!==dialogEpoch)return;
-  const hasData=Boolean(data.bikes.length||data.purchases.length||data.groups.length);
-  const fields=[{info:"Kopia: "+next.bikes.length+" rower(y), "+next.purchases.length+" zakup(y). Zastąpi TYLKO dane bieżącej sesji."}];
-  if(hasData)fields.push({info:"Najpierw zapisz kopię bieżącej kartoteki, jeżeli chcesz ją zachować."},{id:"confirmReplace",title:"Potwierdzenie zakresu",options:[["no","Nie zastępuj bieżących danych"],["yes","Mam kopię lub nie potrzebuję bieżących danych"]],value:"no"});
-  form("Wczytać prywatną kopię?",fields,v=>{
-   if(hasData&&v.confirmReplace!=="yes")throw new Error("Potwierdź, że możesz zastąpić bieżącą kartotekę.");
-   data=next;bid=data.bikes[0]?.id||"";setDirty(false);status("Wczytano kopię do pamięci sesji.");render();
-  },{submit:"Zastąp dane bieżącej sesji"});
-  if(hasData)$("fields").append(button("Pobierz kopię aktualnej kartoteki",()=>{try{download(data)}catch(err){$("error").textContent=err.message}}));
+  form("Wczytać prywatną kopię?",[{info:"Kopia: "+next.bikes.length+" rower(y), "+next.purchases.length+" zakup(y), "+next.groups.length+" grup(y). Nie wymazujemy istniejących danych bez osobnego potwierdzenia."},{id:"mode",title:"Sposób wczytania",options:[["merge","Połącz bez nadpisywania"],["replace","Zastąp tylko bieżącą sesję"]],value:"merge"}],v=>deferInScope(()=>showLocalImportPreview(next,v.mode)),{submit:"Sprawdź zakres"});
  }catch(err){if(request===backupRead&&revision===dialogEpoch)status("Nie wczytano: "+err.message);}
 };
 
-$("help").onclick=()=>{form("Jak działa kartoteka?",[{info:"1. Dodaj rower i jego identyfikację. 2. Fabryczne pozycje są zapisane domyślnie i widoczne w Częściach roweru. Możesz usunąć pojedynczą pozycję; potwierdzanie rzeczywistego wyposażenia jest opcjonalne. 3. W Zakupy zapisz znalezione zamówienia, a odbiór i montaż potwierdź osobno. 4. Części roweru pokazują ostatnią rzeczywistą wymianę, a wcześniej specyfikację fabryczną z oznaczeniem źródła. 5. Historia zachowuje wcześniejsze podzespoły. 6. Prywatną kopię zapiszesz w JSON (do 16 MiB). Wczytanie innej kopii wymaga potwierdzenia zastąpienia bieżących danych. Sprawdź zapis w Plikach; samo wygenerowanie pliku nie potwierdza jego zapisania. Bez kont i autosave dane po zamknięciu strony mogą zniknąć."}],()=>{}, {submit:"Rozumiem"});const manual=el("a","Pełna instrukcja PDF ↗");manual.href="./instrukcja.pdf";manual.target="_blank";manual.rel="noopener noreferrer";$("fields").append(manual);};
+$("help").onclick=()=>{form("Jak działa kartoteka?",[{info:"1. Domyślny widok Kompaktowy pozwala wybrać jedno zadanie. Pokaż też puste pozycje, aby dopisać element. Pełny zachowuje wszystkie zakładki. Dodaj rower i jego identyfikację. 2. Fabryczne pozycje są zapisane domyślnie i widoczne w Częściach roweru. Możesz usunąć pojedynczą pozycję; potwierdzanie rzeczywistego wyposażenia jest opcjonalne. 3. W Zakupy zapisz znalezione zamówienia, a odbiór i montaż potwierdź osobno. 4. Części roweru pokazują ostatnią rzeczywistą wymianę, a wcześniej specyfikację fabryczną z oznaczeniem źródła. 5. Historia zachowuje wcześniejsze podzespoły. 6. Prywatną kopię zapiszesz w JSON (do 16 MiB). Wczytanie kopii domyślnie łączy różne rekordy bez nadpisywania; zastąpienie wymaga potwierdzenia i kopii. Sprawdź zapis w Plikach; samo wygenerowanie pliku nie potwierdza jego zapisania. Dane gościa są tylko w pamięci. Zalogowane konto ma oddzielną kartotekę; zapis i pobranie z chmury wymagają świadomego podglądu i potwierdzenia. Bez kopii lub potwierdzonego zapisu dane mogą zniknąć."}],()=>{}, {submit:"Rozumiem"});const manual=el("a","Pełna instrukcja PDF ↗");manual.href="./instrukcja.pdf";manual.target="_blank";manual.rel="noopener noreferrer";$("fields").append(button("▶ Obejrzyj samouczek",()=>{$("modal").close();openTutorial()}),manual);};
+$("account-preview").onclick=()=>{
+ const captured=bikeAccounts.currentScope(),records=bikeAccounts.listRecords();if(!records.length){status('Najpierw dodaj rower lub część w bieżącej sesji.');return;}
+ form('Podgląd widoczności kartoteki',[{info:'Domyślnie: tylko ja. To lokalny prywatny podgląd, niczego nie wysyła. Właściwe udostępnianie przez wspólne konto jest osobną czynnością, po podglądzie pól i odbiorców.'},{id:'record',title:'Wybierz pozycję',options:records.map((r,i)=>[String(i),r.title+' · '+(r.kind==='bike'?'Rower':'Część')])}],v=>deferInScope(()=>{
+  bikeAccounts.ensureActive(captured);const r=records[Number(v.record)];if(!r)return;
+  technicalFieldChooser(r,payload=>form('Prywatny podgląd danych',[{id:'safe',title:'Wyłącznie wybrane pola',type:'textarea',readOnly:true,value:JSON.stringify(payload.data,null,2)},{info:'Nic nie zostało opublikowane. Po skonfigurowaniu logowania odbiorców można wybrać osobno w panelu Moje konto.'}],()=>{},{submit:'Zamknij'}));
+ }),{submit:'Dalej'});
+};
+async function initializeAccounts(){
+ const root=$("hobby-account-root");
+ try{
+  const [{mountAccountPanel},{accountsConfig}]=await Promise.all([import('./accounts-panel.mjs?v=be8d212696274f73'),import('./accounts-config.mjs?v=7f88b2aec68398e5')]);
+  // SDK is local, pinned and loaded only if real configuration is enabled.
+  if(accountsConfig.enabled&&!globalThis.supabase?.createClient){await new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='./vendor/supabase-2.121.0.js';script.onload=resolve;script.onerror=()=>reject(Error('Nie udało się odczytać modułu logowania.'));document.head.append(script)});}
+  mountAccountPanel({root,config:accountsConfig,app:'bikes',bridge:bikeAccountBridge,createClient:globalThis.supabase?.createClient});
+ }catch(e){root.replaceChildren(el('p','Logowanie niedostępne. Tryb gościa i kopie JSON nadal działają.'));}
+}
+
 render();
+initTutorial();
+void initializeAccounts();
 
 function renderSearch(b){
  const section=el("section","","panel");
@@ -731,4 +1157,4 @@ function localStamp(iso){const d=iso?new Date(iso):new Date();return new Date(d.
 function rideForm(b,p={}){form("Aktywność · "+b.name,[{info:"Sprawdź dane i wskazany rower. Czas GPX jest czasem od rozpoczęcia do końca, może obejmować postoje."},{id:"title",title:"Nazwa jazdy",value:p.title||""},{id:"source",title:"Źródło danych",options:rideSources.map(a=>[a,a]),value:p.source||"Ręcznie"},{id:"device",title:"Urządzenie (opcjonalnie)",value:p.device||""},{id:"started",title:"Data i godzina rozpoczęcia",type:"datetime-local",value:localStamp(p.started),required:true},{id:"km",title:"Dystans (km)",value:p.km??"",required:true},{id:"minutes",title:"Czas (minuty, opcjonalnie)",value:p.minutes??""},{id:"note",title:"Uwagi",type:"textarea",value:p.note||""},{id:"duplicate",title:"Jeżeli wykryto podobny zapis",options:[["no","Nie dodawaj duplikatu"],["yes","Potwierdzam, że to odrębna jazda"]],value:"no"}],v=>{const fields={...v,started:new Date(v.started).toISOString(),externalRef:p.externalRef||""};const options={confirmDuplicate:v.duplicate==="yes"};apply(p.id?editRide(data,b.id,p.id,fields,options):addRide(data,b.id,fields,options))})}
 function showRideProposals(b,rows,target){const grid=el("div","","panel");grid.append(el("h3","Wykryte aktywności – wybierz do zapisania"),el("p","Nic nie zostanie zapisane bez potwierdzenia. Jeżeli ten sam przejazd jest w kilku aplikacjach, nie dodawaj go dwukrotnie.","muted"));for(const r of rows.slice(0,200)){const c=el("div","","card");c.append(el("p",r.title+" · "+r.km+" km · "+new Date(r.started).toLocaleString("pl-PL")),button("Sprawdź i dodaj",()=>rideForm(b,r),"primary"));if(possibleRideDuplicate(data,b.id,r).length)c.append(el("p","Możliwy duplikat!","err"));grid.append(c)}target.replaceChildren(grid)}
 
-</script></body></html>
+</script><script type="module" src="./tutorial-narration.mjs?v=f507d27ac91b5687"></script></body></html>

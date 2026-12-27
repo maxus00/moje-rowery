@@ -1,4 +1,6 @@
 import {readFile,mkdtemp,writeFile,rm,copyFile} from 'node:fs/promises';import {join,dirname,resolve} from 'node:path';import {tmpdir} from 'node:os';import {fileURLToPath,pathToFileURL} from 'node:url';import assert from 'node:assert/strict';
+const originalTimer=globalThis.setTimeout;
+globalThis.setTimeout=(fn,ms,...args)=>{const t=originalTimer(fn,ms,...args);if(ms>=30000)t.unref?.();return t;};
 const base=dirname(fileURLToPath(import.meta.url));const h=await readFile(resolve(base,'../index.html'),'utf8');const match=h.match(/<script type="module">\n([\s\S]+)\n<\/script>/);assert.ok(match);
 // Minimal DOM test harness executes the actual distributed bundle and simulates
 // user-triggered form/change callbacks. This is not a layout or browser test.
@@ -30,11 +32,13 @@ try{
  // Explicit import replacement required; old data remain intact if refused.
  const replacement=m.addBike(m.empty(),{name:"SYNTHETIC REPLACEMENT"}).data;
  const event={target:$("file")};event.target.files=[{size:1024,text:async()=>JSON.stringify(replacement)}];
- await $("file").onchange(event);assert.equal($("field-confirmReplace").value,"no");
- assert.equal(btn("Pobierz kopię aktualnej kartoteki",$("fields")).type,"button");
- submit();assert.match($("error").textContent,/Potwierdź/);assert.match(m.data.bikes[0].name,/TEST/);
- $("field-confirmReplace").value="yes";submit();assert.equal(m.data.bikes[0].name,"SYNTHETIC REPLACEMENT");
- assert.equal(listeners.has("beforeunload"),false);
+ await $("file").onchange(event);assert.equal($("field-mode").value,"merge");
+ $("field-mode").value="replace";submit();await new Promise(r=>setImmediate(r));
+ assert.equal($("modalTitle").textContent,"Sprawdź zastąpienie kartoteki");
+ assert.equal(btn("Zabezpiecz obecną kartotekę (JSON)",$("fields")).type,"button");
+ submit();assert.match($("error").textContent,/Potwierdź|kopię/);assert.match(m.data.bikes[0].name,/TEST/);
+ await btn("Zabezpiecz obecną kartotekę (JSON)",$("fields")).click();$("import-backup-confirmed").checked=true;submit();assert.equal(m.data.bikes[0].name,"SYNTHETIC REPLACEMENT");
+ assert.equal(listeners.has("beforeunload"),true); // explicit sync or backup still needed for new session
  // Invalid JSON must never clear/replace the current memory session.
  event.target.files=[{size:15,text:async()=>"{not json"}];await $("file").onchange(event);
  assert.match($("status").textContent,/Nie wczytano/);assert.equal(m.data.bikes.length,1);
