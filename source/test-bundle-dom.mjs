@@ -5,7 +5,7 @@ globalThis.setTimeout=(fn,ms,...args)=>{const t=originalTimer(fn,ms,...args);if(
 const base=dirname(fileURLToPath(import.meta.url));const h=await readFile(resolve(base,'../index.html'),'utf8');const match=h.match(/<script type="module">\n([\s\S]+)\n<\/script>/);assert.ok(match);
 const cache=async name=>createHash('sha256').update(await readFile(resolve(base,'../',name))).digest('hex').slice(0,16);
 assert.ok(h.includes('accounts-panel.css?v='+await cache('accounts-panel.css')));
-assert.ok(h.includes('tutorial-narration.mjs?v='+await cache('tutorial-narration.mjs')));
+assert.doesNotMatch(h,/tutorial-narration\.mjs|speechSynthesis/);assert.match(h,/tutorial-v222\.mp4/);
 assert.ok(h.includes('accounts-panel.mjs?v='+await cache('accounts-panel.mjs')));
 assert.ok(h.includes('accounts-config.mjs?v='+await cache('accounts-config.mjs')));
 assert.ok(h.includes("style-src 'self' 'unsafe-inline'"));assert.doesNotMatch(h.match(/script-src [^;]+/)[0],/unsafe-inline/);

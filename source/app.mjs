@@ -41,35 +41,52 @@ function selectModule(next){
 function collapsed(label,...nodes){
  const d=el("details","","card-detail");d.append(el("summary",label),...nodes);return d;
 }
+// The Polish voice is encoded in the MP4; no browser TTS or microphone is involved.
+// Distinct asset name prevents an old cached silent film from playing.
+const TUTORIAL_MEDIA="./tutorial-v222.mp4";
+let tutorialMediaActive=false,tutorialPlaybackEpoch=0;
+function syncTutorialSound(){
+ const video=$("tutorial-video"),toggle=$("tutorial-sound");
+ const audible=!video.muted;
+ toggle.setAttribute("aria-pressed",String(audible));
+ toggle.textContent=audible?"Dźwięk lektora: włączony":"Dźwięk lektora: wyłączony";
+}
 function openTutorial(first=false){
  const dialog=$("tutorial-modal");
  if(!dialog||dialog.open)return;
  $("tutorial-title").textContent=first?"Witaj w Moje rowery!":"Samouczek wideo";
  $("tutorial-cover").hidden=false;
- $("tutorial-video").hidden=true;
+ const video=$("tutorial-video");video.hidden=true;video.muted=false;syncTutorialSound();
  $("tutorial-status").textContent="Film zostanie pobrany dopiero po wybraniu odtwarzania.";
  try{dialog.showModal()}catch{return}
  // Mark the visit, not video completion, so skipping never interrupts again.
  writeUI(TUTORIAL_KEY,"seen");
 }
 function closeTutorial(){
+ tutorialMediaActive=false;tutorialPlaybackEpoch++;
  const video=$("tutorial-video");if(video){try{video.pause?.();video.removeAttribute?.("src");video.load?.()}catch{}video.hidden=true}
  $("tutorial-cover").hidden=false;
 }
 function playTutorial(){
  const video=$("tutorial-video");
  if(!$("tutorial-modal").open)return;
+ const epoch=++tutorialPlaybackEpoch;tutorialMediaActive=true;
  $("tutorial-cover").hidden=true;video.hidden=false;
- $("tutorial-status").textContent="Możesz zatrzymać lub przewinąć film.";
- video.src="./tutorial.mp4";
- try{const playing=video.play?.();playing?.catch(()=>{if(!$("tutorial-modal").open)return;$("tutorial-status").textContent="Naciśnij przycisk odtwarzania w odtwarzaczu. Jeśli film jest niedostępny, otwórz instrukcję PDF."})}catch{$("tutorial-status").textContent="Film jest niedostępny. Otwórz instrukcję PDF."}
+ $("tutorial-status").textContent="Możesz zatrzymać lub przewinąć film i wyłączyć dźwięk lektora.";
+ // Respect a deliberate pre-play mute. Otherwise the HTML media plays audibly.
+ video.src=TUTORIAL_MEDIA;syncTutorialSound();
+ const failed=()=>{if(!tutorialMediaActive||epoch!==tutorialPlaybackEpoch||!$("tutorial-modal").open)return;$("tutorial-status").textContent="Naciśnij przycisk odtwarzania w odtwarzaczu. Jeśli film jest niedostępny, otwórz instrukcję PDF."};
+ try{const playing=video.play?.();playing?.catch(failed)}catch{failed()}
 }
 function initTutorial(){
  $("tutorial-play").onclick=playTutorial;
  $("tutorial-close").onclick=()=>{$("tutorial-modal").close();closeTutorial()};
  $("tutorial-modal").addEventListener?.("close",closeTutorial);
  $("tutorial-modal").addEventListener?.("cancel",closeTutorial);
- $("tutorial-video").onerror=()=>{if(!$("tutorial-modal").open)return;$("tutorial-status").textContent="Nie udało się odtworzyć filmu. Sprawdź połączenie lub wybierz instrukcję PDF.";$("tutorial-cover").hidden=false;$("tutorial-video").hidden=true;};
+ const video=$("tutorial-video");
+ $("tutorial-sound").onclick=()=>{if(!$("tutorial-modal").open)return;video.muted=!video.muted;syncTutorialSound()};
+ video.addEventListener?.("volumechange",syncTutorialSound);
+ video.onerror=()=>{if(!tutorialMediaActive||!$("tutorial-modal").open)return;closeTutorial();$("tutorial-status").textContent="Nie udało się odtworzyć filmu. Sprawdź połączenie lub wybierz instrukcję PDF."};
  if(readUI(TUTORIAL_KEY)!=="seen")openTutorial(true);
 }
 // No automatic persistence: this is a memory-only guest session.

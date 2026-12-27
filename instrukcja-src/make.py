@@ -22,11 +22,11 @@ def page(n,kicker,title,desc):
     c.setFillColor(BG);c.rect(0,0,W,H,fill=1,stroke=0)
     c.setFillColor(black);c.rect(0,H-122,W,122,fill=1,stroke=0)
     c.setFillColor(Y);c.rect(0,H-126,W*0.68,4,fill=1,stroke=0);c.setFillColor(RED);c.rect(W*.68,H-126,W*.32,4,fill=1,stroke=0)
-    p('MOJE ROWERY  •  INSTRUKCJA V2.2.1',M,H-23,W-2*M,9,13,Y,True)
+    p('MOJE ROWERY  •  INSTRUKCJA V2.2.2',M,H-23,W-2*M,9,13,Y,True)
     p(kicker.upper(),M,H-44,W-2*M,9,13,white)
     p(title,M,H-61,W-2*M,24,29,white,True)
     y=p(desc,M,H-146,W-2*M,11.3,17)
-    c.setStrokeColor(HexColor('#dfd9cf'));c.line(M,39,W-M,39); p('Moje rowery  |  wersja 2.2.1  |  '+str(n)+' z 5',M,28,W-2*M,8,10,HexColor('#65594a'))
+    c.setStrokeColor(HexColor('#dfd9cf'));c.line(M,39,W-M,39); p('Moje rowery  |  wersja 2.2.2  |  '+str(n)+' z 5',M,28,W-2*M,8,10,HexColor('#65594a'))
     return y-17
 def box(y,num,title,body,sub=None):
     textheight=15
@@ -50,7 +50,7 @@ def notice(y,title,body):
     c.setFillColor(SOFT);c.roundRect(M,y-bh,W-2*M,bh,9,fill=1,stroke=0)
     p(title,M+14,y-10,W-2*M-28,11,15,INK,True);p(body,M+14,y-28,W-2*M-28,10.3,14.5)
     return y-bh-10
-y=page(1,'Pierwsze uruchomienie','Twój rower w jednym miejscu','Kartoteka rowerowa pozwala uporządkować podzespoły, historię wymian, zakupy i przeglądy. Po pierwszym uruchomieniu otwiera się samouczek; naciśnij Odtwórz film albo Pomiń. Film ma polskie napisy i opcjonalnego lektora z głosem urządzenia. Później znajdziesz go pod ? Instrukcja.')
+y=page(1,'Pierwsze uruchomienie','Twój rower w jednym miejscu','Kartoteka rowerowa pozwala uporządkować podzespoły, historię wymian, zakupy i przeglądy. Po pierwszym uruchomieniu otwiera się samouczek; naciśnij Odtwórz film albo Pomiń. Film ma polskie napisy i nagranego lektora. Dźwięk jest włączony po uruchomieniu, można go wyłączyć. Później znajdziesz go pod ? Instrukcja.')
 c.setFillColor(white);c.roundRect(M,y-80,W-2*M,80,10,fill=1,stroke=0)
 p('OTWÓRZ APLIKACJĘ',M+14,y-13,W-2*M-105,10,14,INK,True)
 p(f'<link href="{url}" color="#a04d00">{url}</link>',M+14,y-35,W-2*M-105,10,15)
